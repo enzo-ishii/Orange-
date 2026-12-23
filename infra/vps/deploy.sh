@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Publica a API (ou o site) na VPS com release versionado e rollback em 1 comando.
 # Uso, do seu computador:
-#   VPS=deploy@IP bash infra/vps/deploy.sh api  caminho/da/api      (pasta que contém public_html/)
+#   VPS=deploy@IP bash infra/vps/deploy.sh api  backend      (pasta backend/ do repositório)
 #   VPS=deploy@IP bash infra/vps/deploy.sh site caminho/do/out
 #   VPS=deploy@IP bash infra/vps/deploy.sh rollback
 set -euo pipefail
@@ -9,25 +9,29 @@ set -euo pipefail
 ALVO="${1:?api | site | rollback}"; ORIGEM="${2:-}"
 TS="$(date +%Y%m%d-%H%M%S)"; MANTER=5
 
+saude() { ssh "$VPS" 'for i in $(seq 1 20); do curl -fsS http://127.0.0.1:4000/api/health >/dev/null && exit 0; sleep 2; done; exit 1'; }
+
 case "$ALVO" in
 api)
-  [ -d "$ORIGEM/public_html" ] || { echo "Não achei $ORIGEM/public_html"; exit 1; }
+  [ -f "$ORIGEM/package.json" ] || { echo "Não achei $ORIGEM/package.json"; exit 1; }
   R=/srv/orange/api/releases/$TS
-  rsync -az --delete --exclude '.git' --exclude 'logs/' --exclude '*.bak*' --exclude 'orange-config.php' \
+  rsync -az --delete --exclude '.git' --exclude 'node_modules' --exclude 'dist' --exclude '.env*' \
     "$ORIGEM/" "$VPS:$R/"
   ssh "$VPS" bash -s <<SSH
 set -e
-ln -sfn /srv/orange/api/shared/orange-config.php $R/orange-config.php
-ln -sfn /srv/orange/api/shared/logs    $R/public_html/logs
-ln -sfn /srv/orange/api/shared/uploads $R/public_html/uploads
-chgrp -R www-data $R && chmod -R g+rX $R
+cd $R
+ln -sfn /srv/orange/api/shared/.env .env
+ln -sfn /srv/orange/api/shared/uploads uploads
+npm ci --no-audit --no-fund && npm run build && npm prune --omit=dev
 ln -sfn $R /srv/orange/api/current.new && mv -T /srv/orange/api/current.new /srv/orange/api/current
-sudo /bin/systemctl reload php8.3-fpm
-cd /srv/orange/api/releases && ls -1t | tail -n +$((MANTER+1)) | xargs -r rm -rf
+sudo /bin/systemctl restart orange-api
 SSH
-  HOST="$(ssh "$VPS" "grep -m1 -oP 'server_name \K[^; ]+' /etc/nginx/sites-enabled/orange-api")"
-  if curl -fsS "https://$HOST/api/health" >/dev/null; then echo "OK: $HOST no ar ($TS)"
-  else echo "Health falhou: voltando versão"; VPS="$VPS" bash "$0" rollback; exit 1; fi
+  if saude; then
+    ssh "$VPS" "cd /srv/orange/api/releases && ls -1t | tail -n +$((MANTER+1)) | xargs -r rm -rf"
+    echo "OK: API no ar ($TS)"
+  else
+    echo "Health falhou: voltando versão"; VPS="$VPS" bash "$0" rollback; exit 1
+  fi
   ;;
 site)
   [ -f "$ORIGEM/index.html" ] || { echo "Rode 'next build' (output: export) e passe a pasta out/"; exit 1; }
@@ -45,8 +49,8 @@ ATUAL="$(basename "$(readlink -f /srv/orange/api/current)")"
 ANT="$(ls -1t | grep -v "^$ATUAL$" | head -1)"
 [ -n "$ANT" ] || { echo "Sem versão anterior"; exit 1; }
 ln -sfn /srv/orange/api/releases/$ANT /srv/orange/api/current.new && mv -T /srv/orange/api/current.new /srv/orange/api/current
-sudo /bin/systemctl reload php8.3-fpm
-echo "Voltou para $ANT"
+sudo /bin/systemctl restart orange-api
+echo "Voltou para $ANT (atenção: migrations do Prisma não são desfeitas)"
 SSH
   ;;
 *) echo "Use: api | site | rollback"; exit 1;;

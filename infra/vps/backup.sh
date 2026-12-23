@@ -8,7 +8,7 @@ set -euo pipefail
 DIR=/srv/orange/backups; TS="$(date +%Y%m%d-%H%M)"; DIAS="${DIAS:-14}"
 umask 077
 mysqldump --single-transaction --routines --triggers --default-character-set=utf8mb4 "$DB_NOME" | gzip -9 > "$DIR/db-$TS.sql.gz"
-tar -czf "$DIR/arquivos-$TS.tar.gz" -C /srv/orange/api/shared orange-config.php uploads 2>/dev/null || true
+tar -czf "$DIR/arquivos-$TS.tar.gz" -C /srv/orange/api/shared .env uploads 2>/dev/null || true
 gzip -t "$DIR/db-$TS.sql.gz"
 find "$DIR" -type f -mtime +"$DIAS" -delete
 if [ -n "${RCLONE_DESTINO:-}" ] && command -v rclone >/dev/null; then

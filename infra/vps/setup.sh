@@ -9,7 +9,8 @@ BASE=/srv/orange; AQUI="$(cd "$(dirname "$0")" && pwd)"
 
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -y && apt-get upgrade -y
-apt-get install -y nginx mariadb-server php8.3-fpm php8.3-{mysql,curl,mbstring,xml,zip,intl,gd,bcmath,opcache} \
+curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
+apt-get install -y nginx mariadb-server nodejs openssl \
   certbot python3-certbot-nginx ufw fail2ban unattended-upgrades rsync curl
 dpkg-reconfigure -f noninteractive unattended-upgrades
 
@@ -19,7 +20,7 @@ usermod -aG www-data deploy
 install -d -m 700 -o deploy -g deploy /home/deploy/.ssh
 [ -f /root/.ssh/authorized_keys ] && [ ! -f /home/deploy/.ssh/authorized_keys ] && \
   install -m 600 -o deploy -g deploy /root/.ssh/authorized_keys /home/deploy/.ssh/authorized_keys
-echo "deploy ALL=(root) NOPASSWD: /bin/systemctl reload php8.3-fpm, /bin/systemctl reload nginx" > /etc/sudoers.d/deploy
+echo "deploy ALL=(root) NOPASSWD: /bin/systemctl restart orange-api, /bin/systemctl reload nginx" > /etc/sudoers.d/deploy
 chmod 440 /etc/sudoers.d/deploy
 
 # SSH só por chave, sem root
@@ -31,13 +32,12 @@ ufw allow OpenSSH && ufw allow 'Nginx Full' && ufw --force enable
 systemctl enable --now fail2ban
 
 # Pastas: releases versionadas + shared (config, logs, uploads) que não muda entre deploys
-install -d -o deploy -g www-data -m 2775 $BASE/api/{releases,shared/logs,shared/uploads} $BASE/site $BASE/backups
+install -d -o deploy -g deploy -m 2775 $BASE/api/{releases,shared/uploads} $BASE/site $BASE/backups
 chmod 750 $BASE/backups
 
-# PHP: pool próprio da API
-cp "$AQUI/php/orange-fpm.conf" /etc/php/8.3/fpm/pool.d/orange.conf
-cp "$AQUI/php/orange.ini" /etc/php/8.3/fpm/conf.d/90-orange.ini
-systemctl restart php8.3-fpm
+# Serviço da API (NestJS) no systemd: sobe sozinho e reinicia se cair
+cp "$AQUI/orange-api.service" /etc/systemd/system/orange-api.service
+systemctl daemon-reload && systemctl enable orange-api
 
 # Banco: senha gerada aqui e guardada só no servidor
 mysql -e "DELETE FROM mysql.user WHERE User=''; DROP DATABASE IF EXISTS test; FLUSH PRIVILEGES;"
@@ -53,6 +53,7 @@ fi
 grep -q '^bind-address.*127.0.0.1' /etc/mysql/mariadb.conf.d/50-server.cnf || echo "AVISO: confira bind-address do MariaDB"
 
 # Nginx
+cp "$AQUI/nginx/orange-proxy.conf" /etc/nginx/snippets/orange-proxy.conf
 sed "s/__DOMINIO_API__/$DOMINIO_API/g" "$AQUI/nginx/api.conf" > /etc/nginx/sites-available/orange-api
 ln -sf /etc/nginx/sites-available/orange-api /etc/nginx/sites-enabled/orange-api
 if [ -n "$DOMINIO_SITE" ]; then
@@ -71,4 +72,4 @@ echo
 echo "Pronto. Próximos passos:"
 echo " 1. Aponte o DNS de $DOMINIO_API ${DOMINIO_SITE:+e $DOMINIO_SITE }para o IP desta VPS."
 echo " 2. Depois rode: certbot --nginx -d $DOMINIO_API ${DOMINIO_SITE:+-d $DOMINIO_SITE -d www.$DOMINIO_SITE} -m $EMAIL_SSL --agree-tos -n --redirect"
-echo " 3. Crie $BASE/api/shared/orange-config.php com os dados de /root/.orange-db (veja README)."
+echo " 3. Crie $BASE/api/shared/.env a partir de backend/.env.example (DATABASE_URL com os dados de /root/.orange-db; veja README)."
