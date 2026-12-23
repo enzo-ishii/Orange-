@@ -28,6 +28,12 @@ jobs:
           xcodebuild build-for-testing -project OrangeApp.xcodeproj -scheme OrangeApp \
             -destination "id=$DEST" -derivedDataPath dd CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log | grep -E "error:|warning: .*OrangeApp|BUILD" || true
           test ${PIPESTATUS[0]} -eq 0
+      - name: Compilar pelo Package.swift (mesmo caminho do xtool)
+        continue-on-error: true
+        run: |
+          SDK=$(xcrun --sdk iphonesimulator --show-sdk-path)
+          swift build --triple arm64-apple-ios17.0-simulator --sdk "$SDK" 2>&1 | tee spm.log | grep -E "error:|Compiling|Build complete" | tail -15
+          test ${PIPESTATUS[0]} -eq 0
       - name: Testes de unidade
         run: |
           xcodebuild test-without-building -project OrangeApp.xcodeproj -scheme OrangeApp \
@@ -59,7 +65,7 @@ jobs:
           brew install ffmpeg >/dev/null
           cd out
           [ -f orange-app-tour.mp4 ] && ffmpeg -y -loglevel error -i orange-app-tour.mp4 -vf "scale=590:-2,fps=30" -c:v libx264 -crf 26 -preset veryfast -movflags +faststart orange-app-tour-leve.mp4 && rm orange-app-tour.mp4
-          cp ../build.log . || true
+          cp ../build.log ../spm.log . || true
           git init -q -b ios-ci-output && git add -A
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Saída do CI ${GITHUB_SHA::7}"
           git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" ios-ci-output
