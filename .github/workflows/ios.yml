@@ -1,0 +1,60 @@
+name: iOS
+on:
+  push:
+    branches: ["claude/project-thread-1wqh80"]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gerar projeto Xcode
+        run: brew install xcodegen && xcodegen generate
+      - name: Escolher simulador
+        run: |
+          DEST=$(xcrun simctl list devices available | grep -E 'iPhone 1[5-7]( Pro)? \(' | head -1 | grep -oE '[0-9A-F-]{36}')
+          echo "DEST=$DEST" >> $GITHUB_ENV
+          xcrun simctl boot "$DEST" || true
+          xcrun simctl bootstatus "$DEST" -b
+      - name: Compilar
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing -project OrangeApp.xcodeproj -scheme OrangeApp \
+            -destination "id=$DEST" -derivedDataPath dd CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log | grep -E "error:|warning: .*OrangeApp|BUILD" || true
+          test ${PIPESTATUS[0]} -eq 0
+      - name: Testes de unidade
+        run: |
+          xcodebuild test-without-building -project OrangeApp.xcodeproj -scheme OrangeApp \
+            -destination "id=$DEST" -derivedDataPath dd -only-testing:OrangeAppTests 2>&1 | tail -30
+      - name: Gravar vídeo do tour
+        run: |
+          mkdir -p out
+          xcrun simctl io "$DEST" recordVideo --codec=h264 --force out/orange-app-tour.mp4 &
+          REC=$!
+          sleep 2
+          xcodebuild test-without-building -project OrangeApp.xcodeproj -scheme OrangeApp \
+            -destination "id=$DEST" -derivedDataPath dd -only-testing:OrangeAppUITests 2>&1 | tail -40 || true
+          kill -INT $REC; sleep 4
+      - name: Capturas
+        if: always()
+        run: |
+          APP=$(find dd -name OrangeApp.app -path '*iphonesimulator*' | head -1)
+          [ -n "$APP" ] || exit 0
+          xcrun simctl install "$DEST" "$APP"
+          for tela in onboarding inicio mapa carteira plano assinatura suporte perfil; do
+            xcrun simctl terminate "$DEST" com.bebaorange.app || true
+            xcrun simctl launch "$DEST" com.bebaorange.app -demo -screen $tela
+            sleep 5
+            xcrun simctl io "$DEST" screenshot out/$tela.png
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orange-ios
+          path: |
+            ios/out
+            ios/build.log
