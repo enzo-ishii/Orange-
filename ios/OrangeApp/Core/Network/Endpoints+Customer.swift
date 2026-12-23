@@ -37,14 +37,13 @@ extension Endpoint {
         Endpoint(.post, "subscription", body: Subscribe(planId: planId, paymentMethod: method.rawValue))
     }
     enum SubscriptionAction: Encodable {
-        case pause(months: Int), resume, cancel, change(planId: String), skip
+        case pause(months: Int), resume, cancel, change(planId: String)
         var path: String {
             switch self {
             case .pause: "pause"
             case .resume: "resume"
             case .cancel: "cancel"
             case .change: "change"
-            case .skip: "skip"
             }
         }
         func encode(to encoder: Encoder) throws {
