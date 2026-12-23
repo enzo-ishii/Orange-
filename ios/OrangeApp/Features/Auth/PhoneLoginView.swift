@@ -7,6 +7,7 @@ struct PhoneLoginView: View {
     @State private var isSending = false
     @State private var error: String?
     @State private var pending: PendingCode?
+    @State private var demoOn = AppConfig.isDemo
     @FocusState private var focused: Bool
 
     struct PendingCode: Hashable { let phone: String; let resendIn: Int }
@@ -41,6 +42,14 @@ struct PhoneLoginView: View {
             .buttonStyle(.primary)
             .disabled(!PhoneFormat.isValid(digits) || isSending)
             .opacity(PhoneFormat.isValid(digits) ? 1 : 0.5)
+
+            if !AppConfig.isDemo {
+                Button("Só quero ver o app (demonstração)") { AppConfig.isDemo = true; demoOn = true }
+                    .font(.footnote.weight(.semibold)).frame(maxWidth: .infinity)
+            } else {
+                Text("Modo demonstração: (61) 98765-4321 · adm (61) 90000-0001 · código 123456")
+                    .font(.caption).foregroundStyle(Brand.secondaryText).frame(maxWidth: .infinity)
+            }
 
             Text(LegalText.markdown("Ao continuar você concorda com os"))
                 .font(.caption).foregroundStyle(Brand.secondaryText).tint(Brand.orange)
