@@ -3,6 +3,8 @@ on:
   push:
     branches: ["claude/project-thread-1wqh80"]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: macos-15
@@ -51,6 +53,16 @@ jobs:
             sleep 5
             xcrun simctl io "$DEST" screenshot out/$tela.png
           done
+      - name: Publicar vídeo e capturas na branch ios-ci-output
+        if: always()
+        run: |
+          brew install ffmpeg >/dev/null
+          cd out
+          [ -f orange-app-tour.mp4 ] && ffmpeg -y -loglevel error -i orange-app-tour.mp4 -vf "scale=590:-2,fps=30" -c:v libx264 -crf 26 -preset veryfast -movflags +faststart orange-app-tour-leve.mp4 && rm orange-app-tour.mp4
+          cp ../build.log . || true
+          git init -q -b ios-ci-output && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Saída do CI ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" ios-ci-output
       - uses: actions/upload-artifact@v4
         if: always()
         with:
