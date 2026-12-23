@@ -43,6 +43,7 @@ struct PhoneLoginView: View {
             .disabled(!PhoneFormat.isValid(digits) || isSending)
             .opacity(PhoneFormat.isValid(digits) ? 1 : 0.5)
 
+            #if DEBUG
             if !demoOn {
                 Button("Só quero ver o app (demonstração)") { AppConfig.isDemo = true; demoOn = true }
                     .font(.footnote.weight(.semibold)).frame(maxWidth: .infinity)
@@ -50,6 +51,7 @@ struct PhoneLoginView: View {
                 Text("Modo demonstração: (61) 98765-4321 · adm (61) 90000-0001 · código 123456")
                     .font(.caption).foregroundStyle(Brand.secondaryText).frame(maxWidth: .infinity)
             }
+            #endif
 
             Text(LegalText.markdown("Ao continuar você concorda com os"))
                 .font(.caption).foregroundStyle(Brand.secondaryText).tint(Brand.orange)

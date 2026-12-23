@@ -131,7 +131,7 @@ struct HowItWorksSheet: View {
     private let steps: [(String, String, String)] = [
         ("wave.3.right", "Encoste", "Na máquina, encoste o iPhone com o cartão Orange da Wallet."),
         ("drop.fill", "Pegue gelado", "A retirada sai da sua assinatura ou do saldo."),
-        ("arrow.3.trianglepath", "Devolva a garrafa", "Cada garrafa devolvida vira R$ 1,00 de saldo."),
+        ("arrow.3.trianglepath", "Devolva a garrafa", "Cada garrafa devolvida vira saldo na sua carteira."),
         ("percent", "Ganhe cashback", "Uma parte do que você paga volta como saldo para a próxima."),
     ]
     var body: some View {

@@ -43,13 +43,17 @@ struct ProfileView: View {
                 Text("Dúvidas sobre seus dados: \(AppConfig.privacyEmail)")
             }
 
+            #if DEBUG
             Section("Desenvolvedor") {
                 Toggle("Modo demonstração", isOn: $demo)
                     .onChange(of: demo) { _, on in
-                        AppConfig.isDemo = on
-                        Task { await session.signOutLocally() }
+                        Task {
+                            await session.signOut() // revoga o token no servidor antes de trocar de modo
+                            AppConfig.isDemo = on
+                        }
                     }
             }
+            #endif
 
             Section {
                 Button("Sair") { Task { await session.signOut() } }

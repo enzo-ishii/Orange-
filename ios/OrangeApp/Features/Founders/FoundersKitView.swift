@@ -11,10 +11,12 @@ struct FoundersKitView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack {
-                Label("FOUNDERS EDITION · RESTAM \(data.founders?.available ?? 0) DE \(data.founders?.total ?? 1000)", systemImage: "sparkles")
-                    .font(.system(size: 11, weight: .bold)).tracking(1.2)
-                    .padding(.horizontal, 12).padding(.vertical, 7)
-                    .overlay(Capsule().stroke(Color.white.opacity(0.25)))
+                if let f = data.founders {
+                    Label("FOUNDERS EDITION · RESTAM \(f.available) DE \(f.total)", systemImage: "sparkles")
+                        .font(.system(size: 11, weight: .bold)).tracking(1.2)
+                        .padding(.horizontal, 12).padding(.vertical, 7)
+                        .overlay(Capsule().stroke(Color.white.opacity(0.25)))
+                }
                 Spacer()
                 Button { dismiss() } label: { Image(systemName: "xmark.circle.fill").font(.title2).foregroundStyle(.white.opacity(0.7)) }
                     .accessibilityLabel("Fechar")
