@@ -1,7 +1,7 @@
 # Modo adm (iOS)
 
 Mesmo login do cliente. O `RootView` abre `AdminTabView` quando `user.role.isAdmin` (staff, manager, owner).
-Visual creme + topo verde de propósito, pra não confundir com o app do cliente. Desenho: `/mnt/project-files/app-admin/telas-adm.png`.
+Visual no padrão Orange (o mesmo do app do cliente: fundo escuro com brilho laranja, Fraunces, cartões translúcidos, botão laranja). O que marca o modo adm é o cabeçalho com a logo, o selo "adm" e o papel da pessoa. Usa só componentes de `Core/Design` sem alterá-los. Prévia: `/mnt/project-files/app-admin/telas-adm-v2.png`.
 
 ## Abas
 - **Hoje**: vendas do dia (só gerente/dono), pra separar, retiradas, suporte aberto; botão que leva aos pedidos prontos.

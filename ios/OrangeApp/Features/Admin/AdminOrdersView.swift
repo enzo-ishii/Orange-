@@ -11,23 +11,20 @@ struct AdminOrdersView: View {
           if !AdminFeatures.phase2 {
             AdminSoon(text: "Aqui a equipe vai achar o pedido pelo nome, celular ou número e confirmar a retirada.")
           } else {
-            TextField("Nome, celular ou nº do pedido", text: $query)
-                .padding(12).background(AdminStyle.card, in: RoundedRectangle(cornerRadius: 14))
-                .overlay(RoundedRectangle(cornerRadius: 14).stroke(AdminStyle.line))
-                .autocorrectionDisabled()
+            AdminField(placeholder: "Nome, celular ou nº do pedido", text: $query)
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 6) {
                     ForEach(filters, id: \.0) { name, status in
                         Button(name) { filter = status }
-                            .font(AdminStyle.mono).padding(.horizontal, 10).padding(.vertical, 6)
-                            .background(filter == status ? Brand.ink : .clear, in: Capsule())
-                            .overlay(Capsule().stroke(Brand.ink.opacity(0.2)))
-                            .foregroundStyle(filter == status ? .white : Brand.ink)
+                            .font(AdminStyle.mono()).padding(.horizontal, 10).padding(.vertical, 6)
+                            .background(filter == status ? Brand.orange : AdminStyle.card, in: Capsule())
+                            .overlay(Capsule().stroke(AdminStyle.line))
+                            .foregroundStyle(filter == status ? Color.black : Color.white)
                     }
                 }
             }
             AdminStateView(state: state, retry: load) { orders in
-                if orders.isEmpty { AdminSection(text: "Nada por aqui agora.") }
+                if orders.isEmpty { AdminNote(text: "Nada por aqui agora.") }
                 ForEach(orders) { o in
                     NavigationLink(value: o) {
                         AdminRow(title: "#\(o.number) · \(o.customerName)",
@@ -72,7 +69,7 @@ struct AdminOrderDetail: View {
                 Button("Cancelar pedido", role: .destructive) { confirmCancel = true }
                     .frame(maxWidth: .infinity).padding(.top, 4)
             }
-            if let error { Text(error).font(.footnote).foregroundStyle(.red) }
+            if let error { Text(error).font(.footnote).foregroundStyle(Brand.danger) }
         }
         .toolbar(.visible, for: .navigationBar)
         .confirmationDialog("Cancelar o pedido #\(order.number)?", isPresented: $confirmCancel, titleVisibility: .visible) {

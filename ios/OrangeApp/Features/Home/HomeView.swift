@@ -10,6 +10,7 @@ struct HomeView: View {
     @State private var showTap = false
     @State private var showFounders = false
     @State private var showSupport = AppConfig.launchScreen == "suporte"
+    @State private var showBottles = false
 
     var body: some View {
         ScrollView {
@@ -19,8 +20,8 @@ struct HomeView: View {
                 hero
                 actions
                 if let sub = data.subscription, sub.status != .cancelled { pickupsCard(sub) }
-                founders
                 news
+                founders
                 Button { showSupport = true } label: {
                     ActionRow(icon: "questionmark.bubble.fill", title: "Precisa de ajuda? Fale com a gente").card()
                 }
@@ -38,6 +39,7 @@ struct HomeView: View {
         .sheet(isPresented: $showTap) { TapInfoSheet().presentationDetents([.medium]) }
         .sheet(isPresented: $showSupport) { NavigationStack { SupportView() } }
         .fullScreenCover(isPresented: $showFounders) { FoundersKitView() }
+        .fullScreenCover(isPresented: $showBottles) { BottlesViewer() }
     }
 
     // MARK: Partes
@@ -85,7 +87,17 @@ struct HomeView: View {
         VStack(alignment: .leading, spacing: 10) {
             Text(Copy.heroTitle).font(.display(32)).fixedSize(horizontal: false, vertical: true)
             Label(Copy.tagline, systemImage: "bolt.fill").font(.system(size: 15, weight: .medium)).foregroundStyle(Brand.orange)
-            BottleHero().frame(height: 300).frame(maxWidth: .infinity)
+            BottleHero()
+                .frame(height: 330).frame(maxWidth: .infinity)
+                .overlay(alignment: .topTrailing) {
+                    Button { showBottles = true } label: {
+                        Image(systemName: "arrow.up.left.and.arrow.down.right")
+                            .font(.system(size: 14, weight: .semibold)).foregroundStyle(.white.opacity(0.8))
+                            .frame(width: 38, height: 38).background(Circle().fill(Color.white.opacity(0.08)))
+                    }
+                    .accessibilityLabel("Ampliar garrafas")
+                    .padding(.top, 20)
+                }
         }
     }
 
@@ -105,16 +117,15 @@ struct HomeView: View {
         Button { router.open(.plano) } label: {
             HStack(spacing: 14) {
                 ZStack {
-                    Circle().stroke(Color.white.opacity(0.12), lineWidth: 4)
-                    Circle().trim(from: 0, to: sub.pickupsTotal == 0 ? 0 : CGFloat(sub.pickupsLeft) / CGFloat(sub.pickupsTotal))
-                        .stroke(Brand.orange, style: StrokeStyle(lineWidth: 4, lineCap: .round)).rotationEffect(.degrees(-90))
-                    Text("\(sub.pickupsLeft)").font(.brand(16))
+                    Circle().stroke(Brand.orange, lineWidth: 3.5)
+                    Image(systemName: "shippingbox.fill").font(.system(size: 17)).foregroundStyle(Brand.orange)
                 }
                 .frame(width: 46, height: 46)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(sub.status == .paused ? "Assinatura pausada" : "\(sub.pickupsLeft) retiradas disponíveis")
-                        .font(.system(size: 16, weight: .semibold))
-                    Text("\(sub.plan.name) · retire gelado nos locais parceiros").font(.footnote).foregroundStyle(Brand.secondaryText)
+                        .font(.system(size: 17, weight: .bold)).lineLimit(1)
+                    Text([sub.plan.name, sub.nextChargeAt.map { "renova \(DateText.weekday($0))" }].compactMap { $0 }.joined(separator: " · "))
+                        .font(.subheadline).foregroundStyle(Brand.secondaryText).lineLimit(1)
                 }
                 Spacer()
                 Image(systemName: "chevron.right").foregroundStyle(Brand.secondaryText)
@@ -158,11 +169,15 @@ struct HomeView: View {
                     HStack(spacing: 12) {
                         ForEach(items) { item in
                             VStack(alignment: .leading, spacing: 8) {
-                                Text(item.tag.uppercased()).font(.system(size: 11, weight: .bold)).tracking(1.2).foregroundStyle(Brand.orange)
-                                Text(item.title).font(.display(19)).lineLimit(2)
-                                Text(item.body).font(.footnote).foregroundStyle(Brand.secondaryText).lineLimit(3)
+                                HStack {
+                                    Text(item.tag.uppercased()).font(.system(size: 12, weight: .heavy)).tracking(1.6).foregroundStyle(Brand.orange)
+                                    Spacer()
+                                    Image(systemName: "bolt.fill").foregroundStyle(Brand.orange)
+                                }
+                                Text(item.title).font(.display(20)).lineLimit(1)
+                                Text(item.body).font(.subheadline).foregroundStyle(Brand.secondaryText).lineLimit(2)
                             }
-                            .frame(width: 250, height: 130, alignment: .topLeading)
+                            .frame(width: 262, height: 104, alignment: .topLeading)
                             .padding(16).card()
                         }
                     }
@@ -180,11 +195,11 @@ struct BottleHero: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     var body: some View {
         ZStack {
-            Ellipse().fill(Brand.orange.opacity(0.35)).frame(width: 220, height: 60).blur(radius: 40).offset(y: 120)
-            Image.bundled("bottle").resizable().scaledToFit()
+            Circle().fill(Brand.orange.opacity(0.32)).frame(width: 260, height: 260).blur(radius: 70)
+            Image.bundled("bottles").resizable().scaledToFit()
                 .shadow(color: Brand.orange.opacity(0.35), radius: 30, y: 10)
                 .offset(y: float ? -6 : 6)
-                .accessibilityLabel("Garrafa de suco Orange 300 ml")
+                .accessibilityLabel("Garrafas de suco Orange")
         }
         .onAppear {
             guard !reduceMotion else { return }
@@ -196,7 +211,7 @@ struct BottleHero: View {
 enum Greeting {
     private static var hour: Int { Calendar.current.component(.hour, from: Date()) }
     static var text: String { hour < 5 ? "Boa noite" : hour < 12 ? "Bom dia" : hour < 18 ? "Boa tarde" : "Boa noite" }
-    static var icon: String { (hour >= 18 || hour < 5) ? "moon.fill" : "sun.max.fill" }
+    static var icon: String { (hour >= 18 || hour < 5) ? "moon" : "sun.max" }
 }
 
 /// "Encostar": como pagar com o cartão Orange na Wallet.
@@ -211,5 +226,29 @@ struct TapInfoSheet: View {
         }
         .frame(maxWidth: .infinity)
         .orangeScreen()
+    }
+}
+
+/// Garrafas em tela cheia (botão de ampliar do Início). Pinça para dar zoom.
+struct BottlesViewer: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var zoom: CGFloat = 1
+    var body: some View {
+        ZStack(alignment: .topTrailing) {
+            Brand.background.ignoresSafeArea()
+            Circle().fill(Brand.orange.opacity(0.3)).frame(width: 340, height: 340).blur(radius: 90)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            Image.bundled("bottles").resizable().scaledToFit().padding(30)
+                .scaleEffect(zoom)
+                .gesture(MagnifyGesture().onChanged { zoom = min(max($0.magnification, 1), 3) }
+                    .onEnded { _ in withAnimation(.spring) { zoom = 1 } })
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .accessibilityLabel("Garrafas de suco Orange, PET 300 ml e vidro")
+            Button { dismiss() } label: {
+                Image(systemName: "xmark.circle.fill").font(.title).foregroundStyle(.white.opacity(0.8))
+            }
+            .accessibilityLabel("Fechar").padding(20)
+        }
+        .preferredColorScheme(.dark)
     }
 }

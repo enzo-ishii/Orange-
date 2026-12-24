@@ -134,16 +134,18 @@ struct AvatarView: View {
     var size: CGFloat = 40
     var body: some View {
         ZStack {
-            Circle().fill(Brand.orange.opacity(0.18))
+            Circle().fill(Color(white: 0.13))
             if let avatar, let url = URL(string: avatar), url.scheme?.hasPrefix("http") == true {
                 AsyncImage(url: url) { $0.resizable().scaledToFill() } placeholder: { ProgressView() }
                     .clipShape(Circle())
             } else {
-                OrangeLogo(color: Brand.orange, size: size * 0.55)
+                // a laranja cheia (mascote): miolo laranja com o traço da logo por cima
+                Circle().fill(Brand.orange).frame(width: size * 0.42, height: size * 0.42).offset(y: size * 0.05)
+                OrangeLogo(color: Brand.orange2, size: size * 0.6)
             }
         }
         .frame(width: size, height: size)
-        .overlay(Circle().stroke(Brand.orange.opacity(0.4)))
+        .shadow(color: Brand.orange.opacity(0.3), radius: 8)
     }
 }
 

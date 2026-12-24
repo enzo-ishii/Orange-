@@ -29,14 +29,13 @@ struct RootView: View {
                 }
             }
             if showSplash {
-                SplashView().transition(.opacity).zIndex(1)
+                SplashView { withAnimation(.easeOut(duration: 0.4)) { showSplash = false } }
+                    .transition(.opacity).zIndex(1)
             }
         }
         .animation(.easeInOut(duration: 0.35), value: session.state)
         .task {
             await session.restore()
-            try? await Task.sleep(for: .milliseconds(900))
-            withAnimation(.easeOut(duration: 0.4)) { showSplash = false }
         }
         .onChange(of: session.state) { _, state in
             if state == .signedOut { data.reset() }
