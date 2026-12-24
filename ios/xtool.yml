@@ -6,6 +6,8 @@ iconPath: OrangeApp/Resources/Images/AppIcon.png
 resources:
   - OrangeApp/Resources/Fonts/ArchivoBlack-Regular.ttf
   - OrangeApp/Resources/Fonts/Fraunces-Black.ttf
+  - OrangeApp/Resources/Fonts/DMMono-Regular.ttf
+  - OrangeApp/Resources/Fonts/DMMono-Medium.ttf
   - OrangeApp/Resources/Images/logo.png
   - OrangeApp/Resources/Images/bottle.png
   - OrangeApp/Resources/Images/bottles.png
