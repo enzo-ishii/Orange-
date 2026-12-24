@@ -2,6 +2,7 @@
 # Sem Mac: use o xtool (Package.swift + xtool.yml), veja LEIA-ME.md.
 name: OrangeApp
 options:
+  developmentLanguage: pt-BR
   bundleIdPrefix: com.bebaorange
   deploymentTarget:
     iOS: "17.0"

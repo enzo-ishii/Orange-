@@ -138,10 +138,12 @@ struct AvatarView: View {
             if let avatar, let url = URL(string: avatar), url.scheme?.hasPrefix("http") == true {
                 AsyncImage(url: url) { $0.resizable().scaledToFill() } placeholder: { ProgressView() }
                     .clipShape(Circle())
-            } else {
-                // a laranja cheia (mascote): miolo laranja com o traço da logo por cima
+            } else if avatar == "laranja" {
                 Circle().fill(Brand.orange).frame(width: size * 0.42, height: size * 0.42).offset(y: size * 0.05)
                 OrangeLogo(color: Brand.orange2, size: size * 0.6)
+            } else {
+                // Gomo, o mascote (padrão)
+                Image.bundled("gomo-avatar").resizable().scaledToFit().padding(size * 0.12)
             }
         }
         .frame(width: size, height: size)

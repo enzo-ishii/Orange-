@@ -88,7 +88,7 @@ struct HomeView: View {
             Text(Copy.heroTitle).font(.display(32)).fixedSize(horizontal: false, vertical: true)
             Label(Copy.tagline, systemImage: "bolt.fill").font(.system(size: 15, weight: .medium)).foregroundStyle(Brand.orange)
             BottleHero()
-                .frame(height: 330).frame(maxWidth: .infinity)
+                .frame(height: 285).frame(maxWidth: .infinity)
                 .overlay(alignment: .topTrailing) {
                     Button { showBottles = true } label: {
                         Image(systemName: "arrow.up.left.and.arrow.down.right")
