@@ -1,0 +1,423 @@
+generator client {
+  provider               = "prisma-client"
+  output                 = "../src/generated/prisma"
+  moduleFormat           = "esm"
+  generatedFileExtension = "ts"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum UserRole {
+  OWNER
+  MANAGER
+  STAFF
+  CUSTOMER
+}
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+enum PlanInterval {
+  MONTHLY
+  YEARLY
+  ONCE
+}
+
+/// Um login só para app (iOS/Android), site e painel. Entra por telefone (WhatsApp) ou e-mail.
+model User {
+  id           String   @id @default(uuid())
+  email        String?  @unique @db.VarChar(254)
+  phone        String?  @unique @db.VarChar(20)   // E.164
+  name         String?  @db.VarChar(120)
+  avatar       String?  @db.VarChar(255)          // "gomo" | "laranja" | URL
+  birthDate    DateTime? @db.Date                 // idade mínima no cadastro (16)
+  passwordHash String?
+  phoneVerifiedAt DateTime?                       // só telefone verificado entra/junta sozinho
+  emailVerifiedAt DateTime?
+  legacyId     Int?     @unique                   // id na API PHP antiga (migração do site)
+  foundersNumber Int?   @unique                   // 1..1000
+  cardNfcId    String?  @unique @db.Char(32)      // lido pela máquina (VAS)
+  passSerial   String?  @unique @db.Char(32)      // serial do cartão na Wallet
+  role         UserRole @default(CUSTOMER)
+  mfaEnabled   Boolean  @default(false)
+  mfaSecret    String?  @db.Text
+  mfaPendingSecret String? @db.Text
+  mfaBackupCodes String? @db.Text
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  sessions     AuthSession[]
+  challenges   AuthChallenge[]
+  passwordResetTokens PasswordResetToken[]
+  oauthAccounts OAuthAccount[]
+  tickets      SupportTicket[]
+  ticketMessages TicketMessage[] @relation("TicketMessageAuthor")
+  ledger       WalletLedgerEntry[]
+  consents     Consent[]
+  handoffCodes HandoffCode[]
+  subscriptions Subscription[]
+  payments     Payment[]
+
+  @@map("users")
+}
+
+model OAuthAccount {
+  id            String   @id @default(uuid())
+  provider      String   @db.VarChar(16)
+  subject       String   @db.VarChar(191)
+  providerEmail String?  @db.VarChar(254)
+  userId        String
+  createdAt     DateTime @default(now())
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, subject])
+  @@index([userId])
+  @@map("oauth_accounts")
+}
+
+model AuthSession {
+  id        String   @id @default(uuid())
+  tokenHash String   @unique @db.Char(64)
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("auth_sessions")
+}
+
+model AuthChallenge {
+  id        String   @id @default(uuid())
+  tokenHash String   @unique @db.Char(64)
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("auth_challenges")
+}
+
+model PasswordResetToken {
+  id        String    @id @default(uuid())
+  tokenHash String    @unique @db.Char(64)
+  userId    String
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("password_reset_tokens")
+}
+
+model SupportTicket {
+  id        String       @id @default(uuid())
+  userId    String
+  subject   String       @db.VarChar(160)
+  category  String       @default("outro") @db.VarChar(20)
+  status    TicketStatus @default(OPEN)
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages  TicketMessage[]
+
+  @@index([userId, updatedAt])
+  @@index([status, updatedAt])
+  @@map("support_tickets")
+}
+
+model TicketMessage {
+  id        String        @id @default(uuid())
+  ticketId  String
+  authorId  String
+  content   String        @db.Text
+  createdAt DateTime      @default(now())
+  ticket    SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  author    User          @relation("TicketMessageAuthor", fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([ticketId, createdAt])
+  @@map("ticket_messages")
+}
+
+model Plan {
+  id           String       @id @default(uuid())
+  name         String       @unique @db.VarChar(120)
+  subtitle     String?      @db.VarChar(160)
+  priceInCents Int?                              // null = "Em breve"
+  interval     PlanInterval
+  bottles      Int          @default(0)
+  cashbackPercent Int       @default(0)
+  highlight    Boolean      @default(false)
+  sortOrder    Int          @default(0)
+  active       Boolean      @default(true)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  subscriptions Subscription[]
+  payments     Payment[]
+
+  @@map("plans")
+}
+
+// ───────────────────────── App iOS (mobile) ─────────────────────────
+// Clientes do app entram só com celular + SMS (sem e-mail/senha).
+
+enum MachineStatus {
+  OPEN
+  CLOSED
+  MAINTENANCE
+}
+
+enum LedgerKind {
+  CASHBACK
+  BOTTLE_RETURN
+  SPEND
+  ADJUSTMENT
+}
+
+/// Código de login enviado por WhatsApp (ou SMS de reserva). Só o hash fica salvo.
+model PhoneOtpCode {
+  id        String   @id @default(uuid())
+  phone     String   @db.VarChar(20)
+  channel   String   @db.VarChar(10)
+  codeHash  String   @db.Char(64)
+  attempts  Int      @default(0)
+  ip        String?  @db.VarChar(45)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([phone, createdAt])
+  @@index([ip, createdAt])
+  @@map("phone_otp_codes")
+}
+
+model WalletLedgerEntry {
+  id          String         @id @default(uuid())
+  userId      String
+  kind        LedgerKind
+  amountCents Int                                   // positivo entra, negativo sai
+  description String         @db.VarChar(160)
+  machineId   String?
+  requestId   String?        @unique @db.VarChar(110) // "maquina:id-do-toque" (idempotência)
+  createdAt   DateTime       @default(now())
+  user        User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("wallet_ledger")
+}
+
+model Consent {
+  id              String         @id @default(uuid())
+  userId          String
+  termsVersion    String         @db.VarChar(20)
+  marketing       Boolean        @default(false)
+  personalization Boolean        @default(true)
+  createdAt       DateTime       @default(now())
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("consents")
+}
+
+model Machine {
+  id               String        @id @db.VarChar(40)    // ex.: "asa-norte"
+  name             String        @db.VarChar(120)
+  address          String        @db.VarChar(200)
+  latitude         Float
+  longitude        Float
+  status           MachineStatus @default(OPEN)
+  hours            String        @db.VarChar(40)
+  hasJuice         Boolean       @default(true)
+  acceptsReturns   Boolean       @default(true)
+  bottlesAvailable Int           @default(0)
+  apiKeyHash       String        @db.Char(64)            // chave do leitor da máquina (sha256)
+  updatedAt        DateTime      @updatedAt
+
+  @@map("machines")
+}
+
+// ---------- Integração app + site (codigo/integracao-site) ----------
+/// Código de 6 dígitos por e-mail (entrar ou vincular e-mail à conta).
+model EmailOtpCode {
+  id        String   @id @default(uuid())
+  email     String   @db.VarChar(254)
+  codeHash  String   @db.Char(64)
+  attempts  Int      @default(0)
+  ip        String?  @db.VarChar(45)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([email, createdAt])
+  @@index([ip, createdAt])
+  @@map("email_otp_codes")
+}
+
+/// Código de uso único (60 s) para o app abrir o site já logado.
+model HandoffCode {
+  id        String   @id @default(uuid())
+  codeHash  String   @unique @db.Char(64)
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("handoff_codes")
+}
+
+/// Registro de junção de contas (para conferir ou desfazer à mão).
+model AccountMerge {
+  id         String   @id @default(uuid())
+  keptUserId String
+  goneUserId String
+  snapshot   Json
+  createdAt  DateTime @default(now())
+
+  @@index([keptUserId])
+  @@map("account_merges")
+}
+
+// ---------- Pagamentos e assinatura (backend/src/payments) ----------
+enum SubscriptionStatus {
+  PENDING
+  ACTIVE
+  PAUSED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  CARD
+  PIX_AUTO
+  APPLE_PAY
+  CHECKOUT
+}
+
+enum PaymentStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  REFUNDED
+  CANCELLED
+}
+
+model Subscription {
+  id            String             @id @default(uuid())
+  userId        String
+  planId        String
+  status        SubscriptionStatus @default(PENDING)
+  paymentMethod PaymentMethod
+  provider      String             @db.VarChar(24)
+  providerRef   String?            @unique @db.VarChar(64)
+  amountCents   Int
+  nextChargeAt  DateTime?
+  pausedUntil   DateTime?
+  cancelledAt   DateTime?
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+  user          User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan          Plan               @relation(fields: [planId], references: [id])
+  payments      Payment[]
+
+  @@index([userId, status])
+  @@index([status, pausedUntil])
+  @@map("subscriptions")
+}
+
+model Payment {
+  id             String        @id @default(uuid())
+  userId         String
+  planId         String?
+  subscriptionId String?
+  provider       String        @db.VarChar(24)
+  providerRef    String?       @unique @db.VarChar(64)
+  method         PaymentMethod
+  status         PaymentStatus @default(PENDING)
+  amountCents    Int
+  paidAt         DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  user           User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan           Plan?         @relation(fields: [planId], references: [id])
+  subscription   Subscription? @relation(fields: [subscriptionId], references: [id])
+
+  @@index([userId])
+  @@map("payments")
+}
+
+// Idempotência dos webhooks: o mesmo aviso do gateway só é processado uma vez.
+model PaymentEvent {
+  id        String   @id @default(uuid())
+  provider  String   @db.VarChar(24)
+  eventKey  String   @db.VarChar(191)
+  topic     String   @db.VarChar(64)
+  createdAt DateTime @default(now())
+
+  @@unique([provider, eventKey])
+  @@map("payment_events")
+}
+
+
+/// Contato no WhatsApp: consentimento (LGPD) e janela de 24 h.
+model WaContact {
+  phone          String    @id @db.VarChar(20)   // E.164
+  name           String?   @db.VarChar(120)
+  userId         String?   @db.VarChar(36)
+  optInMarketing Boolean   @default(false)       // aceitou novidades (QUERO ou caixinha do cadastro)
+  optInAt        DateTime?
+  optOutAt       DateTime?                       // mandou SAIR
+  lastInboundAt  DateTime?                       // última mensagem DA PESSOA (abre a janela de 24 h)
+  lastMarketingAt DateTime?
+  lastHelpAt     DateTime?
+  welcomedAt     DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([optInMarketing, lastMarketingAt])
+  @@map("wa_contacts")
+}
+
+/// Login "ao contrário": a pessoa manda ORANGE-XXXXXX para a Orange.
+model WaLogin {
+  id          String    @id @default(uuid())
+  codeHash    String    @unique @db.Char(64)
+  pollKeyHash String    @db.Char(64)
+  phone       String?   @db.VarChar(20)
+  ip          String?   @db.VarChar(45)
+  confirmedAt DateTime?
+  expiresAt   DateTime
+  createdAt   DateTime  @default(now())
+
+  @@index([ip, createdAt])
+  @@index([expiresAt])
+  @@map("wa_logins")
+}
+
+/// Ids de mensagens já tratadas (a Meta reenvia o webhook).
+model WaSeenMessage {
+  id        String   @id @db.VarChar(128)
+  createdAt DateTime @default(now())
+
+  @@map("wa_seen_messages")
+}
+
+/// Pendências da equipe anotadas pelo bot.
+model TeamTask {
+  id        Int       @id @default(autoincrement())
+  text      String    @db.VarChar(500)
+  createdBy String    @db.VarChar(20)
+  doneAt    DateTime?
+  doneBy    String?   @db.VarChar(20)
+  createdAt DateTime  @default(now())
+
+  @@index([doneAt])
+  @@map("team_tasks")
+}

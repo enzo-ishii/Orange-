@@ -1,0 +1,57 @@
+// Colar no fim de backend/prisma/schema.prisma
+
+/// Contato no WhatsApp: consentimento (LGPD) e janela de 24 h.
+model WaContact {
+  phone          String    @id @db.VarChar(20)   // E.164
+  name           String?   @db.VarChar(120)
+  userId         String?   @db.VarChar(36)
+  optInMarketing Boolean   @default(false)       // aceitou novidades (QUERO ou caixinha do cadastro)
+  optInAt        DateTime?
+  optOutAt       DateTime?                       // mandou SAIR
+  lastInboundAt  DateTime?                       // última mensagem DA PESSOA (abre a janela de 24 h)
+  lastMarketingAt DateTime?
+  lastHelpAt     DateTime?
+  welcomedAt     DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([optInMarketing, lastMarketingAt])
+  @@map("wa_contacts")
+}
+
+/// Login "ao contrário": a pessoa manda ORANGE-XXXXXX para a Orange.
+model WaLogin {
+  id          String    @id @default(uuid())
+  codeHash    String    @unique @db.Char(64)
+  pollKeyHash String    @db.Char(64)
+  phone       String?   @db.VarChar(20)
+  ip          String?   @db.VarChar(45)
+  confirmedAt DateTime?
+  expiresAt   DateTime
+  createdAt   DateTime  @default(now())
+
+  @@index([ip, createdAt])
+  @@index([expiresAt])
+  @@map("wa_logins")
+}
+
+/// Ids de mensagens já tratadas (a Meta reenvia o webhook).
+model WaSeenMessage {
+  id        String   @id @db.VarChar(128)
+  createdAt DateTime @default(now())
+
+  @@map("wa_seen_messages")
+}
+
+/// Pendências da equipe anotadas pelo bot.
+model TeamTask {
+  id        Int       @id @default(autoincrement())
+  text      String    @db.VarChar(500)
+  createdBy String    @db.VarChar(20)
+  doneAt    DateTime?
+  doneBy    String?   @db.VarChar(20)
+  createdAt DateTime  @default(now())
+
+  @@index([doneAt])
+  @@map("team_tasks")
+}

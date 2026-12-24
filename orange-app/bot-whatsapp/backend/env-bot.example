@@ -1,0 +1,23 @@
+# ── Bot de WhatsApp (somar ao .env do back end) ──
+# Usa o MESMO número e token do login: WHATSAPP_TOKEN, WHATSAPP_PHONE_NUMBER_ID, WHATSAPP_GRAPH_VERSION.
+WHATSAPP_APP_SECRET=                  # App > Configurações > Básico > Chave secreta (confere a assinatura do webhook)
+BOT_WEBHOOK_SEM_ASSINATURA=false     # true só para testar local sem a Meta (nunca em produção)
+WHATSAPP_WEBHOOK_VERIFY_TOKEN=        # qualquer texto longo; o mesmo vai no painel da Meta ao cadastrar o webhook
+BOT_LOGIN_REVERSO=0                   # 1 = liga o login sem custo (a pessoa manda o código). Padrão: código enviado pela Orange
+BOT_NUMERO_ORANGE=+5561...            # número da Orange no WhatsApp (o do login), para montar o link wa.me
+
+# "GIF" das boas-vindas: figurinha animada (padrão, toca sozinha) ou vídeo com legenda (1 mensagem só)
+BOT_GIF_MODO=figurinha                # figurinha | video
+BOT_FIGURINHA_URL=                    # https público de midia/gominho-oi-sticker.webp  (ou BOT_FIGURINHA_ID)
+BOT_VIDEO_URL=                        # https público de midia/gominho-oi.mp4           (ou BOT_VIDEO_ID)
+
+# Novidades "de vez em quando"
+BOT_NOVIDADE_INTERVALO_DIAS=14        # mínimo entre duas novidades para a mesma pessoa
+BOT_TEMPLATE_IDIOMA=pt_BR
+BOT_TEMPLATE_BOAS_VINDAS=             # opcional: template para quem se cadastrou sem abrir conversa (é pago)
+
+# Pendências da equipe (números E.164 separados por vírgula)
+BOT_EQUIPE=+5561...,+5561...
+# IA opcional para entender mensagem solta da equipe. Sem chave, só "anota ..." (grátis).
+ANTHROPIC_API_KEY=
+BOT_IA_MODELO=claude-opus-5-6         # claude-haiku-5-5 custa ~40x menos e basta para isso

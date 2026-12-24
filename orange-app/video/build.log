@@ -1,0 +1,778 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild build-for-testing -project OrangeApp.xcodeproj -scheme OrangeApp -destination id=30C6870E-AA68-44A7-B12E-03E531DF4DD1 -derivedDataPath dd CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:30C6870E-AA68-44A7-B12E-03E531DF4DD1, OS:18.5, name:iPhone 16 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:30C6870E-AA68-44A7-B12E-03E531DF4DD1, OS:18.5, name:iPhone 16 Pro }
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (3 targets)
+    Target 'OrangeAppUITests' in project 'OrangeApp'
+        ➜ Explicit dependency on target 'OrangeApp' in project 'OrangeApp'
+    Target 'OrangeAppTests' in project 'OrangeApp'
+        ➜ Explicit dependency on target 'OrangeApp' in project 'OrangeApp'
+    Target 'OrangeApp' in project 'OrangeApp' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Resources/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+Build description signature: 71c9de468f1985e6df4e2c1d4a847108
+Build description path: /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/XCBuildData/71c9de468f1985e6df4e2c1d4a847108.xcbuilddata
+ClangStatCache /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk /Users/runner/work/Orange-/Orange-/ios/dd/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache
+    cd /Users/runner/work/Orange-/Orange-/ios/OrangeApp.xcodeproj
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -o /Users/runner/work/Orange-/Orange-/ios/dd/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache
+
+CreateBuildDirectory /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products
+    cd /Users/runner/work/Orange-/Orange-/ios/OrangeApp.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products
+
+CreateBuildDirectory /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex
+    cd /Users/runner/work/Orange-/Orange-/ios/OrangeApp.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp-5cf743347ab2679f8d06b71890fca421-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/runner/work/Orange-/Orange-/ios/OrangeApp.xcodeproj
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp-5cf743347ab2679f8d06b71890fca421-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator
+    cd /Users/runner/work/Orange-/Orange-/ios/OrangeApp.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator
+
+CreateBuildDirectory /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/runner/work/Orange-/Orange-/ios/OrangeApp.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/OrangeAppUITests.hmap (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/OrangeAppUITests.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/OrangeAppUITests.DependencyStaticMetadataFileList (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/OrangeAppUITests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/OrangeAppUITests.DependencyMetadataFileList (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/OrangeAppUITests.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/OrangeAppUITests-project-headers.hmap (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/OrangeAppUITests-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/OrangeAppUITests-own-target-headers.hmap (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/OrangeAppUITests-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/OrangeAppUITests-generated-files.hmap (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/OrangeAppUITests-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/OrangeAppUITests-all-target-headers.hmap (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/OrangeAppUITests-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/OrangeAppUITests-all-non-framework-target-headers.hmap (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/OrangeAppUITests-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests_const_extract_protocols.json (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests.SwiftFileList (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests.SwiftConstValuesFileList (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests.LinkFileList (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests-OutputFileMap.json (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/OrangeAppTests.hmap (in target 'OrangeAppTests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/OrangeAppTests.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/OrangeAppTests.DependencyStaticMetadataFileList (in target 'OrangeAppTests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/OrangeAppTests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/OrangeAppTests.DependencyMetadataFileList (in target 'OrangeAppTests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/OrangeAppTests.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/OrangeAppTests-project-headers.hmap (in target 'OrangeAppTests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/OrangeAppTests-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/OrangeAppTests-own-target-headers.hmap (in target 'OrangeAppTests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/OrangeAppTests-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/OrangeAppTests-generated-files.hmap (in target 'OrangeAppTests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/OrangeAppTests-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/OrangeAppTests-all-target-headers.hmap (in target 'OrangeAppTests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/OrangeAppTests-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/OrangeAppTests-all-non-framework-target-headers.hmap (in target 'OrangeAppTests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/OrangeAppTests-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests_const_extract_protocols.json (in target 'OrangeAppTests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests.SwiftFileList (in target 'OrangeAppTests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests.SwiftConstValuesFileList (in target 'OrangeAppTests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests.LinkFileList (in target 'OrangeAppTests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests-OutputFileMap.json (in target 'OrangeAppTests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp.hmap (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp.DependencyStaticMetadataFileList (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp.DependencyMetadataFileList (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp-project-headers.hmap (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp-own-target-headers.hmap (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp-generated-files.hmap (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp-all-target-headers.hmap (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp-all-non-framework-target-headers.hmap (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp-DebugDylibPath-normal-arm64.txt (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp-DebugDylibInstallName-normal-arm64.txt (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp-DebugDylibInstallName-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp_const_extract_protocols.json (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp.SwiftFileList (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp.SwiftConstValuesFileList (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp.LinkFileList (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp-OutputFileMap.json (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    write-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp-OutputFileMap.json
+
+MkDir /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app/PlugIns/OrangeAppUITests.xctest (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    /bin/mkdir -p /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app/PlugIns/OrangeAppUITests.xctest
+
+MkDir /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/PlugIns/OrangeAppTests.xctest (in target 'OrangeAppTests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    /bin/mkdir -p /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/PlugIns/OrangeAppTests.xctest
+
+MkDir /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/PlugIns (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    /bin/mkdir -p /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/PlugIns
+
+MkDir /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/Frameworks (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    /bin/mkdir -p /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/Frameworks
+
+MkDir /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    /bin/mkdir -p /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app
+
+MkDir /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/assetcatalog_output/unthinned (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    /bin/mkdir -p /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/assetcatalog_output/unthinned
+
+MkDir /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/assetcatalog_output/thinned (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    /bin/mkdir -p /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/assetcatalog_output/thinned
+
+Ld /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/__preview.dylib normal (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -O0 -L/Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator -F/Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator -install_name @rpath/OrangeApp.debug.dylib -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp_dependency_info.dat -o /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/__preview.dylib
+
+GenerateAssetSymbols /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Resources/Assets.xcassets (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Resources/Assets.xcassets --compile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/assetcatalog_generated_info.plist --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --minimum-deployment-target 17.0 --platform iphonesimulator --bundle-identifier com.bebaorange.app --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CpResource /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/Fraunces-Black.ttf /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Resources/Fonts/Fraunces-Black.ttf (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Resources/Fonts/Fraunces-Black.ttf /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app
+
+CpResource /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/ArchivoBlack-Regular.ttf /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Resources/Fonts/ArchivoBlack-Regular.ttf (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Resources/Fonts/ArchivoBlack-Regular.ttf /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app
+
+CopyPNGFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/logo.png /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Resources/Images/logo.png (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Resources/Images/logo.png /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/logo.png
+
+CopyPNGFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/bottle.png /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Resources/Images/bottle.png (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Resources/Images/bottle.png /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/bottle.png
+
+Copy /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/Frameworks
+
+Copy /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/Frameworks/libXCTestBundleInject.dylib /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestBundleInject.dylib (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestBundleInject.dylib /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/Frameworks
+
+Copy /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/Frameworks/XCUnit.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/Frameworks
+
+Copy /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/Frameworks/XCUIAutomation.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/Frameworks
+
+Copy /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/Frameworks/XCTestSupport.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/Frameworks
+
+Copy /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/Frameworks/XCTestCore.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/Frameworks
+
+Copy /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/Frameworks/XCTest.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/Frameworks
+
+Copy /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/Frameworks
+
+Copy /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/Frameworks/Testing.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/Frameworks
+
+CompileAssetCatalogVariant thinned /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Resources/Assets.xcassets (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Resources/Assets.xcassets --compile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --filter-for-thinning-device-configuration iPhone17,1 --filter-for-device-os-version 18.5 --development-region en --target-device iphone --minimum-deployment-target 17.0 --platform iphonesimulator
+/* com.apple.actool.compilation-results */
+/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver OrangeApp normal arm64 com.apple.xcode.tools.swift.compiler (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-SwiftDriver -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name OrangeApp -Onone -enforce-exclusivity\=checked @/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/Orange-/Orange-/ios/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/Orange-/Orange-/ios/dd/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator -F /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/Orange-/Orange-/ios/dd/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Orange-/Orange-/ios/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp-generated-files.hmap -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp-own-target-headers.hmap -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp-project-headers.hmap -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp-Swift.h -working-directory /Users/runner/work/Orange-/Orange-/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ OrangeApp (in target 'OrangeApp' from project 'OrangeApp')
+EmitSwiftModule normal arm64 (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftCompile normal arm64 Compiling\ Copy.swift,\ CustomerTabView.swift,\ DemoBackend+Admin.swift,\ DemoBackend.swift,\ Endpoints+Admin.swift,\ Endpoints+Customer.swift,\ FoundersKitView.swift,\ HomeView.swift,\ Keychain.swift,\ MachinesMapView.swift,\ Models.swift,\ OnboardingView.swift,\ OrangeApp.swift /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Core/Config/Copy.swift /Users/runner/work/Orange-/Orange-/ios/OrangeApp/App/CustomerTabView.swift /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Core/Network/DemoBackend+Admin.swift /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Core/Network/DemoBackend.swift /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Core/Network/Endpoints+Admin.swift /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Core/Network/Endpoints+Customer.swift /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Founders/FoundersKitView.swift /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Home/HomeView.swift /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Core/Session/Keychain.swift /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Map/MachinesMapView.swift /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Core/Models/Models.swift /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Onboarding/OnboardingView.swift /Users/runner/work/Orange-/Orange-/ios/OrangeApp/App/OrangeApp.swift (in target 'OrangeApp' from project 'OrangeApp')
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Core/Config/Copy.swift (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeApp/App/CustomerTabView.swift (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Core/Network/DemoBackend+Admin.swift (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Core/Network/DemoBackend.swift (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Core/Network/Endpoints+Admin.swift (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Core/Network/Endpoints+Customer.swift (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Founders/FoundersKitView.swift (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Home/HomeView.swift (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Core/Session/Keychain.swift (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Map/MachinesMapView.swift (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Core/Models/Models.swift (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Onboarding/OnboardingView.swift (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeApp/App/OrangeApp.swift (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftCompile normal arm64 Compiling\ APIClient.swift,\ AdminCustomersView.swift,\ AdminModels.swift,\ AdminMoreView.swift,\ AdminOrdersView.swift,\ AdminTabView.swift,\ AdminTodayView.swift,\ AdminUI.swift,\ AppConfig.swift,\ AppData.swift,\ CheckoutView.swift,\ CodeView.swift,\ Components.swift /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Core/Network/APIClient.swift /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Admin/AdminCustomersView.swift /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Admin/AdminModels.swift /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Admin/AdminMoreView.swift /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Admin/AdminOrdersView.swift /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Admin/AdminTabView.swift /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Admin/AdminTodayView.swift /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Admin/AdminUI.swift /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Core/Config/AppConfig.swift /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Core/Session/AppData.swift /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Plan/CheckoutView.swift /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Auth/CodeView.swift /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Core/Design/Components.swift (in target 'OrangeApp' from project 'OrangeApp')
+
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Core/Network/APIClient.swift (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Admin/AdminCustomersView.swift (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Admin/AdminModels.swift (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Admin/AdminMoreView.swift (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Admin/AdminOrdersView.swift (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Admin/AdminTabView.swift (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Admin/AdminTodayView.swift (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Admin/AdminUI.swift (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Core/Config/AppConfig.swift (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Core/Session/AppData.swift (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Plan/CheckoutView.swift (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Auth/CodeView.swift (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Core/Design/Components.swift (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+LinkAssetCatalog /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Resources/Assets.xcassets (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-linkAssetCatalog --thinned /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app --plist-output /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/Assets.car (in target 'OrangeApp' from project 'OrangeApp')
+note: Emplaced /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/AppIcon76x76@2x~ipad.png (in target 'OrangeApp' from project 'OrangeApp')
+note: Emplaced /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/AppIcon60x60@2x.png (in target 'OrangeApp' from project 'OrangeApp')
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for OrangeApp (in target 'OrangeApp' from project 'OrangeApp')
+
+SwiftDriver\ Compilation\ Requirements OrangeApp normal arm64 com.apple.xcode.tools.swift.compiler (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name OrangeApp -Onone -enforce-exclusivity\=checked @/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/Orange-/Orange-/ios/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/Orange-/Orange-/ios/dd/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator -F /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/Orange-/Orange-/ios/dd/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Orange-/Orange-/ios/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp-generated-files.hmap -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp-own-target-headers.hmap -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp-project-headers.hmap -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp-Swift.h -working-directory /Users/runner/work/Orange-/Orange-/ios -experimental-emit-module-separately -disable-cmo
+
+ProcessInfoPlistFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/Info.plist /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Resources/Info.plist (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-infoPlistUtility /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Resources/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/assetcatalog_generated_info.plist -o /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/Info.plist
+
+SwiftCompile normal arm64 Compiling\ PhoneLoginView.swift,\ PlanTabView.swift,\ ProfileSetupView.swift,\ ProfileView.swift,\ RootView.swift,\ SessionStore.swift,\ SplashView.swift,\ SubscriptionView.swift,\ SupportView.swift,\ Theme.swift,\ WalletView.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Auth/PhoneLoginView.swift /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Plan/PlanTabView.swift /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Auth/ProfileSetupView.swift /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Profile/ProfileView.swift /Users/runner/work/Orange-/Orange-/ios/OrangeApp/App/RootView.swift /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Core/Session/SessionStore.swift /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Onboarding/SplashView.swift /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Plan/SubscriptionView.swift /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Support/SupportView.swift /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Core/Design/Theme.swift /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Wallet/WalletView.swift /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'OrangeApp' from project 'OrangeApp')
+
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Auth/PhoneLoginView.swift (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Plan/PlanTabView.swift (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Auth/ProfileSetupView.swift (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Profile/ProfileView.swift (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeApp/App/RootView.swift (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Core/Session/SessionStore.swift (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Onboarding/SplashView.swift (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Plan/SubscriptionView.swift (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Support/SupportView.swift (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Core/Design/Theme.swift (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeApp/Features/Wallet/WalletView.swift (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftMergeGeneratedHeaders /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/DerivedSources/OrangeApp-Swift.h /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp-Swift.h (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp-Swift.h -o /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/DerivedSources/OrangeApp-Swift.h
+
+SwiftDriverJobDiscovery normal arm64 Compiling APIClient.swift, AdminCustomersView.swift, AdminModels.swift, AdminMoreView.swift, AdminOrdersView.swift, AdminTabView.swift, AdminTodayView.swift, AdminUI.swift, AppConfig.swift, AppData.swift, CheckoutView.swift, CodeView.swift, Components.swift (in target 'OrangeApp' from project 'OrangeApp')
+
+Copy /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp.swiftmodule (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp.swiftmodule /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp.swiftdoc (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp.swiftdoc /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp.abi.json (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp.abi.json /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp.swiftsourceinfo (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp.swiftsourceinfo /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriver OrangeAppUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-SwiftDriver -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name OrangeAppUITests -Onone -enforce-exclusivity\=checked @/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/Orange-/Orange-/ios/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/Orange-/Orange-/ios/dd/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/Orange-/Orange-/ios/dd/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Orange-/Orange-/ios/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/OrangeAppUITests-generated-files.hmap -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/OrangeAppUITests-own-target-headers.hmap -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/OrangeAppUITests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/OrangeAppUITests-project-headers.hmap -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests-Swift.h -working-directory /Users/runner/work/Orange-/Orange-/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver OrangeAppTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'OrangeAppTests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-SwiftDriver -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name OrangeAppTests -Onone -enforce-exclusivity\=checked @/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/Orange-/Orange-/ios/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/Orange-/Orange-/ios/dd/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/Orange-/Orange-/ios/dd/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Orange-/Orange-/ios/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/OrangeAppTests-generated-files.hmap -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/OrangeAppTests-own-target-headers.hmap -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/OrangeAppTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/OrangeAppTests-project-headers.hmap -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests-Swift.h -working-directory /Users/runner/work/Orange-/Orange-/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ OrangeAppUITests (in target 'OrangeAppUITests' from project 'OrangeApp')
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeAppUITests/TourUITests.swift (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ OrangeAppTests (in target 'OrangeAppTests' from project 'OrangeApp')
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeAppTests/OrangeAppTests.swift (in target 'OrangeAppTests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling PhoneLoginView.swift, PlanTabView.swift, ProfileSetupView.swift, ProfileView.swift, RootView.swift, SessionStore.swift, SplashView.swift, SubscriptionView.swift, SupportView.swift, Theme.swift, WalletView.swift, GeneratedAssetSymbols.swift (in target 'OrangeApp' from project 'OrangeApp')
+
+SwiftCompile normal arm64 Compiling\ TourUITests.swift /Users/runner/work/Orange-/Orange-/ios/OrangeAppUITests/TourUITests.swift (in target 'OrangeAppUITests' from project 'OrangeApp')
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeAppUITests/TourUITests.swift (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling Copy.swift, CustomerTabView.swift, DemoBackend+Admin.swift, DemoBackend.swift, Endpoints+Admin.swift, Endpoints+Customer.swift, FoundersKitView.swift, HomeView.swift, Keychain.swift, MachinesMapView.swift, Models.swift, OnboardingView.swift, OrangeApp.swift (in target 'OrangeApp' from project 'OrangeApp')
+
+SwiftCompile normal arm64 Compiling\ OrangeAppTests.swift /Users/runner/work/Orange-/Orange-/ios/OrangeAppTests/OrangeAppTests.swift (in target 'OrangeAppTests' from project 'OrangeApp')
+SwiftCompile normal arm64 /Users/runner/work/Orange-/Orange-/ios/OrangeAppTests/OrangeAppTests.swift (in target 'OrangeAppTests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for OrangeAppUITests (in target 'OrangeAppUITests' from project 'OrangeApp')
+
+SwiftDriver\ Compilation\ Requirements OrangeAppUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name OrangeAppUITests -Onone -enforce-exclusivity\=checked @/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/Orange-/Orange-/ios/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/Orange-/Orange-/ios/dd/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/Orange-/Orange-/ios/dd/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Orange-/Orange-/ios/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/OrangeAppUITests-generated-files.hmap -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/OrangeAppUITests-own-target-headers.hmap -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/OrangeAppUITests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/OrangeAppUITests-project-headers.hmap -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests-Swift.h -working-directory /Users/runner/work/Orange-/Orange-/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for OrangeAppTests (in target 'OrangeAppTests' from project 'OrangeApp')
+
+SwiftDriver\ Compilation\ Requirements OrangeAppTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'OrangeAppTests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name OrangeAppTests -Onone -enforce-exclusivity\=checked @/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/Orange-/Orange-/ios/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/Orange-/Orange-/ios/dd/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/Orange-/Orange-/ios/dd/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Orange-/Orange-/ios/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/OrangeAppTests-generated-files.hmap -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/OrangeAppTests-own-target-headers.hmap -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/OrangeAppTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/OrangeAppTests-project-headers.hmap -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests-Swift.h -working-directory /Users/runner/work/Orange-/Orange-/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/DerivedSources/OrangeAppUITests-Swift.h /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests-Swift.h (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests-Swift.h -o /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/DerivedSources/OrangeAppUITests-Swift.h
+
+Copy /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests.swiftmodule (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests.swiftmodule /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests.swiftdoc (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests.swiftdoc /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests.abi.json (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests.abi.json /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests.swiftsourceinfo (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests.swiftsourceinfo /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/DerivedSources/OrangeAppTests-Swift.h /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests-Swift.h (in target 'OrangeAppTests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests-Swift.h -o /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/DerivedSources/OrangeAppTests-Swift.h
+
+Copy /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests.swiftmodule (in target 'OrangeAppTests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests.swiftmodule /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests.swiftdoc (in target 'OrangeAppTests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests.swiftdoc /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppTests.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests.abi.json (in target 'OrangeAppTests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests.abi.json /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppTests.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests.swiftsourceinfo (in target 'OrangeAppTests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests.swiftsourceinfo /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriver\ Compilation OrangeApp normal arm64 com.apple.xcode.tools.swift.compiler (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-Swift-Compilation -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name OrangeApp -Onone -enforce-exclusivity\=checked @/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/Orange-/Orange-/ios/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/Orange-/Orange-/ios/dd/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator -F /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/Orange-/Orange-/ios/dd/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Orange-/Orange-/ios/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp-generated-files.hmap -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp-own-target-headers.hmap -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp-project-headers.hmap -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp-Swift.h -working-directory /Users/runner/work/Orange-/Orange-/ios -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/OrangeApp.debug.dylib normal (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -O0 -L/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator -F/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator -filelist /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp.LinkFileList -install_name @rpath/OrangeApp.debug.dylib -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp.swiftmodule -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -o /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/OrangeApp.debug.dylib
+
+SwiftDriverJobDiscovery normal arm64 Compiling TourUITests.swift (in target 'OrangeAppUITests' from project 'OrangeApp')
+
+SwiftDriver\ Compilation OrangeAppUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-Swift-Compilation -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name OrangeAppUITests -Onone -enforce-exclusivity\=checked @/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/Orange-/Orange-/ios/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/Orange-/Orange-/ios/dd/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/Orange-/Orange-/ios/dd/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Orange-/Orange-/ios/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/OrangeAppUITests-generated-files.hmap -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/OrangeAppUITests-own-target-headers.hmap -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/OrangeAppUITests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/OrangeAppUITests-project-headers.hmap -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests-Swift.h -working-directory /Users/runner/work/Orange-/Orange-/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling OrangeAppTests.swift (in target 'OrangeAppTests' from project 'OrangeApp')
+
+SwiftDriver\ Compilation OrangeAppTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'OrangeAppTests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-Swift-Compilation -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name OrangeAppTests -Onone -enforce-exclusivity\=checked @/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/Orange-/Orange-/ios/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/Orange-/Orange-/ios/dd/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/Orange-/Orange-/ios/dd/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Orange-/Orange-/ios/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/OrangeAppTests-generated-files.hmap -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/OrangeAppTests-own-target-headers.hmap -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/OrangeAppTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/OrangeAppTests-project-headers.hmap -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests-Swift.h -working-directory /Users/runner/work/Orange-/Orange-/ios -experimental-emit-module-separately -disable-cmo
+
+ConstructStubExecutorLinkFileList /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp-ExecutorLinkFileList-normal-arm64.txt (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    construct-stub-executor-link-file-list /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/OrangeApp.debug.dylib /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'OrangeApp' from project 'OrangeApp')
+
+Ld /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/OrangeApp normal (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -O0 -L/Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator -F/Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp-ExecutorLinkFileList-normal-arm64.txt /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/OrangeApp.debug.dylib -o /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/OrangeApp
+
+ExtractAppIntentsMetadata (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name OrangeApp --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk --xcode-version 16F6 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.bebaorange.app --output /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app --target-triple arm64-apple-ios17.0-simulator --binary-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/OrangeApp --dependency-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp_dependency_info.dat --stringsdata-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp.SwiftFileList --metadata-file-list /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/Objects-normal/arm64/OrangeApp.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-23 03:51:05.198 appintentsmetadataprocessor[7228:23833] Starting appintentsmetadataprocessor export
+2026-12-23 03:51:05.210 appintentsmetadataprocessor[7228:23833] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/OrangeApp.debug.dylib --scan-folder /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/Frameworks --scan-folder /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/PlugIns --scan-folder /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/SystemExtensions --scan-folder /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/Extensions --platform iphonesimulator --toolchain /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+AppIntentsSSUTraining (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/Info.plist --temp-dir-path /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/ssu --bundle-id com.bebaorange.app --product-path /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app --extracted-metadata-path /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/Metadata.appintents --metadata-file-list /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeApp.build/OrangeApp.DependencyMetadataFileList --archive-ssu-assets
+2026-12-23 03:51:05.302 appintentsnltrainingprocessor[7319:24024] Parsing options for appintentsnltrainingprocessor
+2026-12-23 03:51:05.303 appintentsnltrainingprocessor[7319:24024] No AppShortcuts found - Skipping.
+
+Ld /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/PlugIns/OrangeAppTests.xctest/OrangeAppTests normal (in target 'OrangeAppTests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -bundle -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -O0 -L/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests.LinkFileList -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -bundle_loader /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/OrangeApp -Xlinker -object_path_lto -Xlinker /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests.swiftmodule -framework XCTest -lXCTestSwiftSupport /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/OrangeApp.debug.dylib -o /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/PlugIns/OrangeAppTests.xctest/OrangeAppTests
+
+CopySwiftLibs /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/PlugIns/OrangeAppTests.xctest (in target 'OrangeAppTests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/PlugIns/OrangeAppTests.xctest/OrangeAppTests --scan-folder /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/PlugIns/OrangeAppTests.xctest/Frameworks --scan-folder /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/PlugIns/OrangeAppTests.xctest/PlugIns --scan-folder /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/PlugIns/OrangeAppTests.xctest/SystemExtensions --scan-folder /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/PlugIns/OrangeAppTests.xctest/Extensions --platform iphonesimulator --toolchain /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/PlugIns/OrangeAppTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'OrangeAppTests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name OrangeAppTests --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk --xcode-version 16F6 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.bebaorange.OrangeAppTests --output /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/PlugIns/OrangeAppTests.xctest --target-triple arm64-apple-ios17.0-simulator --binary-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/PlugIns/OrangeAppTests.xctest/OrangeAppTests --dependency-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests_dependency_info.dat --stringsdata-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests.SwiftFileList --metadata-file-list /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/OrangeAppTests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/OrangeAppTests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppTests.build/Objects-normal/arm64/OrangeAppTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-23 03:51:06.383 appintentsmetadataprocessor[7425:24278] Starting appintentsmetadataprocessor export
+2026-12-23 03:51:06.386 appintentsmetadataprocessor[7425:24278] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+RegisterExecutionPolicyException /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/PlugIns/OrangeAppTests.xctest (in target 'OrangeAppTests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/PlugIns/OrangeAppTests.xctest
+
+Touch /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/PlugIns/OrangeAppTests.xctest (in target 'OrangeAppTests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    /usr/bin/touch -c /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app/PlugIns/OrangeAppTests.xctest
+
+RegisterExecutionPolicyException /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app
+
+Validate /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-validationUtility /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app (in target 'OrangeApp' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    /usr/bin/touch -c /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeApp.app
+
+Ld /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app/PlugIns/OrangeAppUITests.xctest/OrangeAppUITests normal (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -bundle -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -O0 -L/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests.LinkFileList -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests.swiftmodule -framework XCTest -lXCTestSwiftSupport -o /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app/PlugIns/OrangeAppUITests.xctest/OrangeAppUITests
+
+ExtractAppIntentsMetadata (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name OrangeAppUITests --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk --xcode-version 16F6 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.bebaorange.OrangeAppUITests --output /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app/PlugIns/OrangeAppUITests.xctest --target-triple arm64-apple-ios17.0-simulator --binary-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app/PlugIns/OrangeAppUITests.xctest/OrangeAppUITests --dependency-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests_dependency_info.dat --stringsdata-file /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests.SwiftFileList --metadata-file-list /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/OrangeAppUITests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/OrangeAppUITests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/Objects-normal/arm64/OrangeAppUITests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-23 03:51:07.243 appintentsmetadataprocessor[7530:24499] Starting appintentsmetadataprocessor export
+2026-12-23 03:51:07.246 appintentsmetadataprocessor[7530:24499] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app/PlugIns/OrangeAppUITests.xctest (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app/PlugIns/OrangeAppUITests.xctest/OrangeAppUITests --scan-folder /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app/PlugIns/OrangeAppUITests.xctest/Frameworks --scan-folder /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app/PlugIns/OrangeAppUITests.xctest/PlugIns --scan-folder /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app/PlugIns/OrangeAppUITests.xctest/SystemExtensions --scan-folder /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app/PlugIns/OrangeAppUITests.xctest/Extensions --platform iphonesimulator --toolchain /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app/PlugIns/OrangeAppUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/Orange-/Orange-/ios/dd/Build/Intermediates.noindex/OrangeApp.build/Debug-iphonesimulator/OrangeAppUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+MkDir /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    /bin/mkdir -p /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app
+
+CopyPlistFile /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app/Info.plist /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME OrangeAppUITests-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER com.bebaorange.OrangeAppUITests.xctrunner --macro-expansion TESTPRODUCTNAME OrangeAppUITests --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER com.bebaorange.OrangeAppUITests --outdir /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app -- /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+
+CopyAndPreserveArchs /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app/OrangeAppUITests-Runner (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/XCTRunner -output /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app/OrangeAppUITests-Runner -extract arm64
+
+Copy /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app/PkgInfo /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app
+
+Copy /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app/Frameworks/XCUnit.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app/Frameworks/XCUIAutomation.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app/Frameworks/XCTestSupport.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app/Frameworks/XCTestCore.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app/Frameworks/XCTest.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app/Frameworks/Testing.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app/Frameworks
+
+RegisterExecutionPolicyException /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app/PlugIns/OrangeAppUITests.xctest (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app/PlugIns/OrangeAppUITests.xctest
+
+Touch /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app/PlugIns/OrangeAppUITests.xctest (in target 'OrangeAppUITests' from project 'OrangeApp')
+    cd /Users/runner/work/Orange-/Orange-/ios
+    /usr/bin/touch -c /Users/runner/work/Orange-/Orange-/ios/dd/Build/Products/Debug-iphonesimulator/OrangeAppUITests-Runner.app/PlugIns/OrangeAppUITests.xctest
+
+** TEST BUILD SUCCEEDED **
+

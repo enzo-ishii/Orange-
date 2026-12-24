@@ -1,0 +1,81 @@
+// Colar no fim do schema.prisma do back end. Acrescentar também:
+//   em model User:  subscriptions Subscription[]  e  payments Payment[]
+//   em model Plan:  subscriptions Subscription[]  e  payments Payment[]
+// ---------- Pagamentos e assinatura (backend/src/payments) ----------
+enum SubscriptionStatus {
+  PENDING
+  ACTIVE
+  PAUSED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  CARD
+  PIX_AUTO
+  APPLE_PAY
+  CHECKOUT
+}
+
+enum PaymentStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  REFUNDED
+  CANCELLED
+}
+
+model Subscription {
+  id            String             @id @default(uuid())
+  userId        String
+  planId        String
+  status        SubscriptionStatus @default(PENDING)
+  paymentMethod PaymentMethod
+  provider      String             @db.VarChar(24)
+  providerRef   String?            @unique @db.VarChar(64)
+  amountCents   Int
+  nextChargeAt  DateTime?
+  pausedUntil   DateTime?
+  cancelledAt   DateTime?
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+  user          User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan          Plan               @relation(fields: [planId], references: [id])
+  payments      Payment[]
+
+  @@index([userId, status])
+  @@index([status, pausedUntil])
+  @@map("subscriptions")
+}
+
+model Payment {
+  id             String        @id @default(uuid())
+  userId         String
+  planId         String?
+  subscriptionId String?
+  provider       String        @db.VarChar(24)
+  providerRef    String?       @unique @db.VarChar(64)
+  method         PaymentMethod
+  status         PaymentStatus @default(PENDING)
+  amountCents    Int
+  paidAt         DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  user           User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan           Plan?         @relation(fields: [planId], references: [id])
+  subscription   Subscription? @relation(fields: [subscriptionId], references: [id])
+
+  @@index([userId])
+  @@map("payments")
+}
+
+// Idempotência dos webhooks: o mesmo aviso do gateway só é processado uma vez.
+model PaymentEvent {
+  id        String   @id @default(uuid())
+  provider  String   @db.VarChar(24)
+  eventKey  String   @db.VarChar(191)
+  topic     String   @db.VarChar(64)
+  createdAt DateTime @default(now())
+
+  @@unique([provider, eventKey])
+  @@map("payment_events")
+}

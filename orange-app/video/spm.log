@@ -1,0 +1,42 @@
+Building for debugging...
+[0/2] Write sources
+[1/2] Write swift-version--79AA4F9932D1E87A.txt
+[3/28] Compiling OrangeApp CustomerTabView.swift
+[4/28] Compiling OrangeApp OrangeApp.swift
+[5/28] Compiling OrangeApp RootView.swift
+[6/28] Compiling OrangeApp AppConfig.swift
+[7/28] Compiling OrangeApp Copy.swift
+[8/28] Compiling OrangeApp Components.swift
+[9/28] Compiling OrangeApp Theme.swift
+[10/28] Compiling OrangeApp Models.swift
+[11/28] Compiling OrangeApp APIClient.swift
+[12/28] Compiling OrangeApp DemoBackend+Admin.swift
+[13/28] Compiling OrangeApp DemoBackend.swift
+[14/28] Compiling OrangeApp Endpoints+Admin.swift
+[15/28] Compiling OrangeApp Endpoints+Customer.swift
+[16/28] Emitting module OrangeApp
+[17/28] Compiling OrangeApp AppData.swift
+[18/28] Compiling OrangeApp Keychain.swift
+[19/28] Compiling OrangeApp SessionStore.swift
+[20/28] Compiling OrangeApp AdminCustomersView.swift
+[21/28] Compiling OrangeApp AdminModels.swift
+[22/28] Compiling OrangeApp AdminMoreView.swift
+[23/28] Compiling OrangeApp AdminOrdersView.swift
+[24/28] Compiling OrangeApp AdminTabView.swift
+[25/28] Compiling OrangeApp AdminTodayView.swift
+[26/28] Compiling OrangeApp AdminUI.swift
+[27/28] Compiling OrangeApp CodeView.swift
+[28/28] Compiling OrangeApp PhoneLoginView.swift
+[29/40] Compiling OrangeApp ProfileSetupView.swift
+[30/40] Compiling OrangeApp FoundersKitView.swift
+[31/40] Compiling OrangeApp HomeView.swift
+[32/40] Compiling OrangeApp MachinesMapView.swift
+[33/40] Compiling OrangeApp OnboardingView.swift
+[34/40] Compiling OrangeApp SplashView.swift
+[35/40] Compiling OrangeApp CheckoutView.swift
+[36/40] Compiling OrangeApp PlanTabView.swift
+[37/40] Compiling OrangeApp SubscriptionView.swift
+[38/40] Compiling OrangeApp ProfileView.swift
+[39/40] Compiling OrangeApp SupportView.swift
+[40/40] Compiling OrangeApp WalletView.swift
+Build complete! (40.29s)

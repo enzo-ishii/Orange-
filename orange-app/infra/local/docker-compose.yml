@@ -1,0 +1,39 @@
+# Base local da Orange: mesmo back end único (NestJS + Prisma + MariaDB) que vai para a VPS.
+# Uso: cp .env.example .env && docker compose up -d
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: ${DB_NOME:-orange}
+      MARIADB_USER: ${DB_USER:-orange_api}
+      MARIADB_PASSWORD: ${DB_SENHA:-orange_local}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_SENHA:-root_local}
+    volumes: [dbdata:/var/lib/mysql]
+    ports: ["127.0.0.1:3306:3306"]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 30
+  api:
+    image: node:22-bookworm-slim
+    working_dir: /app
+    command: sh -c "apt-get update -qq && apt-get install -y -qq openssl >/dev/null; ${API_CMD:-npm ci && npm run build && npm start}"
+    env_file: [{ path: "${BACKEND_DIR:-../../backend}/.env", required: false }]
+    environment:
+      NODE_ENV: development
+      OTP_DEV_CONSOLE: "true"   # código do WhatsApp aparece no log, só local
+      PORT: 4000
+      DATABASE_URL: mysql://${DB_USER:-orange_api}:${DB_SENHA:-orange_local}@db:3306/${DB_NOME:-orange}
+      SMTP_HOST: mailpit
+      SMTP_PORT: 1025
+    volumes:
+      - ${BACKEND_DIR:-../../backend}:/app
+      - node_modules:/app/node_modules
+    ports: ["127.0.0.1:4000:4000"]
+    depends_on: { db: { condition: service_healthy } }
+  mailpit:
+    image: axllent/mailpit:latest
+    ports: ["127.0.0.1:8025:8025"]
+volumes:
+  dbdata:
+  node_modules:

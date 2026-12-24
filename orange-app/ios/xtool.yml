@@ -1,0 +1,10 @@
+version: 1
+bundleID: com.bebaorange.app
+product: OrangeApp
+infoPath: OrangeApp/Resources/Info.plist
+iconPath: OrangeApp/Resources/Images/AppIcon.png
+resources:
+  - OrangeApp/Resources/Fonts/ArchivoBlack-Regular.ttf
+  - OrangeApp/Resources/Fonts/Fraunces-Black.ttf
+  - OrangeApp/Resources/Images/logo.png
+  - OrangeApp/Resources/Images/bottle.png

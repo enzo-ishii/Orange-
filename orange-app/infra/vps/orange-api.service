@@ -1,0 +1,21 @@
+[Unit]
+Description=Orange API (NestJS)
+After=network.target mariadb.service
+Requires=mariadb.service
+
+[Service]
+User=deploy
+WorkingDirectory=/srv/orange/api/current
+EnvironmentFile=/srv/orange/api/shared/.env
+Environment=NODE_ENV=production PORT=4000
+ExecStart=/usr/bin/node dist/start.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
