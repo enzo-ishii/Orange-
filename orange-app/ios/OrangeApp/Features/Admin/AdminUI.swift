@@ -17,21 +17,23 @@ struct AdminSoon: View {
     let text: String
     var body: some View {
         VStack(spacing: 8) {
-            Image(systemName: "hourglass").font(.title2).foregroundStyle(Brand.green)
-            Text("Em breve").font(.display(22)).foregroundStyle(Brand.ink)
-            Text(text).font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)
+            Image(systemName: "hourglass").font(.title2).foregroundStyle(Brand.orange)
+            Text("Em breve.").font(.display(24)).foregroundStyle(.white)
+            Text(text).font(.subheadline).foregroundStyle(Brand.secondaryText).multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity).padding(.vertical, 40)
     }
 }
 
-/// Visual do modo adm: creme + topo verde, de propósito diferente do app do cliente (preto/laranja).
+/// Visual do modo adm: mesma identidade do app do cliente (fundo escuro com brilho laranja,
+/// Fraunces nos títulos, cartões translúcidos). O que separa é o cabeçalho com logo + selo "adm" e o papel.
 enum AdminStyle {
-    static let bg = Brand.cream
-    static let header = Brand.green
-    static let card = Color.white
-    static let line = Brand.ink.opacity(0.1)
-    static let mono = Font.system(.caption, design: .monospaced)
+    static let card = Brand.card
+    static let line = Brand.cardStroke
+    /// DM Mono (padrão Orange), via Font.mono do Theme.
+    static func mono(_ size: CGFloat = 12, medium: Bool = false) -> Font { .mono(size, medium: medium) }
+    static let pending = Brand.orange2
+    static let done = Brand.positive
 }
 
 /// Estado de carregamento padrão das telas adm.
@@ -47,22 +49,23 @@ struct AdminScreen<Content: View>: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 10) { content }
-                .padding(14)
-        }
-        .background(AdminStyle.bg)
-        .safeAreaInset(edge: .top, spacing: 0) {
-            VStack(alignment: .leading, spacing: 6) {
-                Text(session.user?.role.label ?? "")
-                    .font(.system(size: 10, weight: .medium, design: .monospaced)).tracking(1)
-                    .padding(.horizontal, 8).padding(.vertical, 3)
-                    .background(Brand.orange, in: Capsule()).foregroundStyle(Brand.ink)
-                Text(title).font(.display(26)).foregroundStyle(.white)
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(spacing: 8) {
+                    OrangeLogo(color: Brand.orange, size: 26)
+                    Text("adm").font(AdminStyle.mono(11, medium: true))
+                        .padding(.horizontal, 8).padding(.vertical, 3)
+                        .background(Brand.orange, in: Capsule()).foregroundStyle(.black)
+                    Spacer()
+                    Text(session.user?.role.label ?? "")
+                        .font(AdminStyle.mono(12)).foregroundStyle(Brand.secondaryText)
+                }
+                ScreenTitle(text: title + ".").padding(.bottom, 4)
+                content
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 18).padding(.top, 8).padding(.bottom, 14)
-            .background(AdminStyle.header)
+            .padding(.horizontal, 18).padding(.top, 8).padding(.bottom, 24)
         }
+        .scrollDismissesKeyboard(.interactively)
+        .orangeScreen()
         .toolbar(.hidden, for: .navigationBar)
     }
 }
@@ -75,17 +78,16 @@ struct AdminRow: View {
     var chevron = false
     var body: some View {
         HStack {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.subheadline).foregroundStyle(Brand.ink)
-                if let subtitle { Text(subtitle).font(AdminStyle.mono).foregroundStyle(.secondary) }
+            VStack(alignment: .leading, spacing: 3) {
+                Text(title).font(.system(size: 16, weight: .semibold)).foregroundStyle(.white)
+                if let subtitle { Text(subtitle).font(AdminStyle.mono()).foregroundStyle(Brand.secondaryText) }
             }
             Spacer()
             if let tag { AdminTag(text: tag, done: tagDone) }
-            if chevron { Image(systemName: "chevron.right").foregroundStyle(.secondary) }
+            if chevron { Image(systemName: "chevron.right").foregroundStyle(Brand.secondaryText) }
         }
-        .padding(12)
-        .background(AdminStyle.card, in: RoundedRectangle(cornerRadius: 14))
-        .overlay(RoundedRectangle(cornerRadius: 14).stroke(AdminStyle.line))
+        .padding(14)
+        .card()
     }
 }
 
@@ -93,32 +95,53 @@ struct AdminTag: View {
     let text: String
     var done = false
     var body: some View {
-        Text(text).font(.system(size: 10, weight: .medium, design: .monospaced))
-            .padding(.horizontal, 7).padding(.vertical, 3)
-            .background(done ? Color(red: 0.84, green: 0.91, blue: 0.87) : Color(red: 1, green: 0.89, blue: 0.8), in: Capsule())
-            .foregroundStyle(done ? Brand.green : Color(red: 0.64, green: 0.25, blue: 0))
+        let c = done ? AdminStyle.done : AdminStyle.pending
+        Text(text).font(AdminStyle.mono(10, medium: true))
+            .padding(.horizontal, 8).padding(.vertical, 4)
+            .background(c.opacity(0.16), in: Capsule())
+            .foregroundStyle(c)
     }
 }
 
+/// Botão laranja padrão da Orange; `outline` para ação secundária.
 struct AdminButton: View {
     let title: String
-    var green = false
+    var outline = false
     let action: () async -> Void
     @State private var busy = false
     var body: some View {
         Button { Task { busy = true; await action(); busy = false } } label: {
-            ZStack { Text(title).opacity(busy ? 0 : 1); if busy { ProgressView() } }
-                .font(.headline).frame(maxWidth: .infinity).padding(.vertical, 14)
-                .background(green ? Brand.green : Brand.orange, in: RoundedRectangle(cornerRadius: 14))
-                .foregroundStyle(green ? .white : Brand.ink)
+            ZStack { Text(title).opacity(busy ? 0 : 1); if busy { ProgressView().tint(.black) } }
         }
+        .buttonStyle(outline ? .outline : .primary)
         .disabled(busy)
+    }
+}
+
+/// Campo de texto no mesmo estilo dos cartões.
+struct AdminField: View {
+    let placeholder: String
+    @Binding var text: String
+    var axis: Axis = .horizontal
+    var body: some View {
+        TextField(placeholder, text: $text, axis: axis)
+            .foregroundStyle(.white).tint(Brand.orange)
+            .autocorrectionDisabled()
+            .padding(14).card(radius: 14)
     }
 }
 
 struct AdminSection: View {
     let text: String
-    var body: some View { Text(text).font(AdminStyle.mono).foregroundStyle(.secondary).padding(.top, 8) }
+    var body: some View {
+        Text(text).font(.system(size: 20, weight: .semibold)).foregroundStyle(.white).padding(.top, 10)
+    }
+}
+
+/// Texto de apoio (lista vazia, dica).
+struct AdminNote: View {
+    let text: String
+    var body: some View { Text(text).font(.subheadline).foregroundStyle(Brand.secondaryText).padding(.top, 4) }
 }
 
 struct AdminStateView<T, C: View>: View {
@@ -127,13 +150,13 @@ struct AdminStateView<T, C: View>: View {
     @ViewBuilder var content: (T) -> C
     var body: some View {
         switch state {
-        case .loading: ProgressView().frame(maxWidth: .infinity).padding(.top, 40)
+        case .loading: ProgressView().tint(Brand.orange).frame(maxWidth: .infinity).padding(.top, 40)
         case .failed(let msg) where msg == Loadable<T>.notFound:
             AdminSoon(text: "Essa parte ainda está sendo ligada no servidor.")
         case .failed(let msg):
             VStack(spacing: 10) {
-                Text(msg).font(.subheadline).multilineTextAlignment(.center)
-                Button("Tentar de novo") { Task { await retry() } }.tint(Brand.green)
+                Text(msg).font(.subheadline).foregroundStyle(.white).multilineTextAlignment(.center)
+                Button("Tentar de novo") { Task { await retry() } }.tint(Brand.orange)
             }.frame(maxWidth: .infinity).padding(.top, 40)
         case .loaded(let v): content(v)
         }

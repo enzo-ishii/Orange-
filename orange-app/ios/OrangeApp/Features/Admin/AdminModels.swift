@@ -3,7 +3,7 @@ import Foundation
 // MARK: - Permissões: espelham a matriz do contrato da API. Quem decide é o servidor.
 extension Role {
     var label: String {
-        switch self { case .owner: "DONO"; case .manager: "GERENTE"; case .staff: "EQUIPE"; case .customer: "CLIENTE" }
+        switch self { case .owner: "Dono"; case .manager: "Gerente"; case .staff: "Equipe"; case .customer: "Cliente" }
     }
     var isManagerOrAbove: Bool { self == .manager || self == .owner }
     var canEditCustomers: Bool { isManagerOrAbove }

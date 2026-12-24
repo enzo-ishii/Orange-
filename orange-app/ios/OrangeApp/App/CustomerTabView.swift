@@ -86,7 +86,7 @@ struct FloatingTabBar: View {
                     .frame(maxWidth: .infinity, minHeight: 52)
                     .background {
                         if selection == item {
-                            Capsule().fill(Brand.orange.opacity(0.22)).matchedGeometryEffect(id: "pill", in: pill)
+                            Capsule().fill(Color.white.opacity(0.12)).matchedGeometryEffect(id: "pill", in: pill)
                         }
                     }
                     .contentShape(Capsule())

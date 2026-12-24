@@ -20,7 +20,7 @@ struct AdminMoreView: View {
             if role.canManageTeam {
                 link("Equipe", "trocar papel de quem trabalha com a gente") { AdminTeamView() }
             }
-            AdminButton(title: "Ver o app como cliente") { showCustomerApp = true }.padding(.top, 6)
+            AdminButton(title: "Ver o app como cliente", outline: true) { showCustomerApp = true }.padding(.top, 6)
             Button("Sair", role: .destructive) { confirmLogout = true }
                 .frame(maxWidth: .infinity).padding(.vertical, 12)
         }
@@ -41,7 +41,7 @@ struct AdminSupportView: View {
     var body: some View {
         AdminScreen(title: "Suporte") {
             AdminStateView(state: state, retry: load) { tickets in
-                if tickets.isEmpty { AdminSection(text: "Nenhum chamado aberto.") }
+                if tickets.isEmpty { AdminNote(text: "Nenhum chamado aberto.") }
                 ForEach(tickets) { t in
                     NavigationLink { AdminTicketView(ticketId: t.id) } label: {
                         AdminRow(title: t.subject, subtitle: t.customerName, tag: t.status.label,
@@ -73,15 +73,14 @@ struct AdminTicketView: View {
                 ForEach(t.messages) { m in
                     let team = m.author == "team"
                     Text(m.content).font(.subheadline).padding(10)
-                        .background(team ? Brand.green : AdminStyle.card, in: RoundedRectangle(cornerRadius: 14))
-                        .foregroundStyle(team ? .white : Brand.ink)
+                        .background(team ? Brand.orange : AdminStyle.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .foregroundStyle(team ? Color.black : Color.white)
                         .frame(maxWidth: .infinity, alignment: team ? .trailing : .leading)
                 }
-                TextField("Responder", text: $reply, axis: .vertical).lineLimit(2...6)
-                    .padding(12).background(AdminStyle.card, in: RoundedRectangle(cornerRadius: 14))
-                Toggle("Marcar como resolvido", isOn: $resolve).tint(Brand.green)
-                AdminButton(title: "Enviar resposta", green: true) { await send() }.disabled(reply.isEmpty)
-                if let error { Text(error).font(.footnote).foregroundStyle(.red) }
+                AdminField(placeholder: "Responder", text: $reply, axis: .vertical).lineLimit(2...6)
+                Toggle("Marcar como resolvido", isOn: $resolve).tint(Brand.orange)
+                AdminButton(title: "Enviar resposta") { await send() }.disabled(reply.isEmpty)
+                if let error { Text(error).font(.footnote).foregroundStyle(Brand.danger) }
             }
         }
         .toolbar(.visible, for: .navigationBar)
@@ -112,16 +111,16 @@ struct AdminInventoryView: View {
                         VStack(alignment: .leading) {
                             Text(item.name).font(.subheadline)
                             Text(item.quantity <= item.minimum ? "abaixo do mínimo (\(item.minimum))" : "mínimo \(item.minimum)")
-                                .font(AdminStyle.mono).foregroundStyle(item.quantity <= item.minimum ? Color.red : Color.secondary)
+                                .font(AdminStyle.mono()).foregroundStyle(item.quantity <= item.minimum ? Brand.danger : Brand.secondaryText)
                         }
                         Spacer()
                         Stepper("\(item.quantity)", onIncrement: { Task { await set(item, item.quantity + 1) } },
                                 onDecrement: { Task { await set(item, max(0, item.quantity - 1)) } })
                             .fixedSize()
                     }
-                    .padding(12).background(AdminStyle.card, in: RoundedRectangle(cornerRadius: 14))
+                    .padding(14).card()
                 }
-                if let error { Text(error).font(.footnote).foregroundStyle(.red) }
+                if let error { Text(error).font(.footnote).foregroundStyle(Brand.danger) }
             }
         }
         .task { await load() }
@@ -148,21 +147,20 @@ struct AdminCouponsView: View {
     var body: some View {
         AdminScreen(title: "Cupons") {
             AdminSection(text: "Novo cupom")
-            TextField("CÓDIGO", text: $new.code).textInputAutocapitalization(.characters).autocorrectionDisabled()
-                .padding(12).background(AdminStyle.card, in: RoundedRectangle(cornerRadius: 14))
+            AdminField(placeholder: "CÓDIGO", text: $new.code).textInputAutocapitalization(.characters)
             Stepper("Desconto: \(new.percentOff)%", value: $new.percentOff, in: 5...50, step: 5)
-            AdminButton(title: "Criar cupom", green: true) { await create() }.disabled(new.code.count < 3)
+            AdminButton(title: "Criar cupom") { await create() }.disabled(new.code.count < 3)
             AdminStateView(state: state, retry: load) { coupons in
                 AdminSection(text: "Cupons")
                 ForEach(coupons) { c in
                     HStack {
                         AdminRow(title: c.code, subtitle: "\(c.percentOff)% · \(c.uses)\(c.maxUses.map { "/\($0)" } ?? "") usos")
                         Toggle("", isOn: Binding(get: { c.active }, set: { v in Task { await toggle(c, v) } }))
-                            .labelsHidden().tint(Brand.green)
+                            .labelsHidden().tint(Brand.orange)
                     }
                 }
             }
-            if let error { Text(error).font(.footnote).foregroundStyle(.red) }
+            if let error { Text(error).font(.footnote).foregroundStyle(Brand.danger) }
         }
         .task { await load() }
     }
@@ -192,11 +190,11 @@ struct AdminPlansView: View {
                     HStack {
                         AdminRow(title: p.name, subtitle: p.priceCents.brl)
                         Toggle("", isOn: Binding(get: { p.active }, set: { v in Task { await toggle(p, v) } }))
-                            .labelsHidden().tint(Brand.green)
+                            .labelsHidden().tint(Brand.orange)
                     }
                 }
             }
-            if let error { Text(error).font(.footnote).foregroundStyle(.red) }
+            if let error { Text(error).font(.footnote).foregroundStyle(Brand.danger) }
         }
         .task { await load() }
     }
@@ -220,21 +218,21 @@ struct AdminTeamView: View {
 
     var body: some View {
         AdminScreen(title: "Equipe") {
-            AdminSection(text: "Pra pôr alguém na equipe, a pessoa cria conta no app e você troca o papel aqui.")
+            AdminNote(text: "Pra pôr alguém na equipe, a pessoa cria conta no app e você troca o papel aqui.")
             AdminStateView(state: state, retry: load) { members in
                 ForEach(members) { m in
                     HStack {
                         AdminRow(title: m.name, subtitle: m.phone)
                         Menu {
                             ForEach(roles, id: \.self) { r in
-                                Button(r == .customer ? "Tirar da equipe" : r.label.capitalized) { Task { await set(m, r) } }
+                                Button(r == .customer ? "Tirar da equipe" : r.label) { Task { await set(m, r) } }
                             }
                         } label: { AdminTag(text: m.role.label, done: true) }
                         .disabled(m.id == session.user?.id)   // não troca o próprio papel
                     }
                 }
             }
-            if let error { Text(error).font(.footnote).foregroundStyle(.red) }
+            if let error { Text(error).font(.footnote).foregroundStyle(Brand.danger) }
         }
         .task { await load() }
     }

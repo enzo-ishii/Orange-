@@ -6,12 +6,9 @@ struct AdminCustomersView: View {
 
     var body: some View {
         AdminScreen(title: "Clientes") {
-            TextField("Buscar nome, telefone ou e-mail", text: $query)
-                .padding(12).background(AdminStyle.card, in: RoundedRectangle(cornerRadius: 14))
-                .overlay(RoundedRectangle(cornerRadius: 14).stroke(AdminStyle.line))
-                .autocorrectionDisabled()
+            AdminField(placeholder: "Buscar nome, telefone ou e-mail", text: $query)
             AdminStateView(state: state, retry: load) { rows in
-                if rows.isEmpty { AdminSection(text: "Ninguém encontrado.") }
+                if rows.isEmpty { AdminNote(text: "Ninguém encontrado.") }
                 ForEach(rows) { c in
                     NavigationLink(value: c) {
                         AdminRow(title: c.name, subtitle: c.subtitle, tag: stateLabel(c.state), tagDone: c.state == "active")
@@ -67,7 +64,7 @@ struct AdminCustomerDetailView: View {
                         }
                     }
                 }
-                if let error { Text(error).font(.footnote).foregroundStyle(.red) }
+                if let error { Text(error).font(.footnote).foregroundStyle(Brand.danger) }
             }
         }
         .toolbar(.visible, for: .navigationBar)

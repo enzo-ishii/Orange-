@@ -92,16 +92,14 @@ final class TourUITests: XCTestCase {
         login("61900000001")
         pause(2)
         app.swipeUp(); pause(); app.swipeDown(); pause(2)
-        let tabs = app.tabBars.buttons
-        if tabs.count > 1 {
-            for i in 1..<min(tabs.count, 5) { tabs.element(boundBy: i).tap(); pause(2) }
-            tabs.element(boundBy: 0).tap(); pause(2)
+        for tab in ["Pedidos", "Mais"] where app.buttons[tab].waitForExistence(timeout: 3) {
+            app.buttons[tab].tap(); pause(2.2)
         }
-        if app.tabBars.buttons["Clientes"].exists {
-            app.tabBars.buttons["Clientes"].tap(); pause()
+        if app.buttons["Clientes"].waitForExistence(timeout: 3) {
+            app.buttons["Clientes"].tap(); pause()
             let ana = app.staticTexts["Ana Souza"]
             if ana.waitForExistence(timeout: 4) { ana.tap(); pause(2.5); app.navigationBars.buttons.firstMatch.tap(); pause() }
-            app.tabBars.buttons["Hoje"].tap(); pause(2)
+            if app.buttons["Hoje"].exists { app.buttons["Hoje"].tap(); pause(2) }
         }
     }
 }

@@ -25,7 +25,7 @@ struct AdminTodayView: View {
                     }
                 }
                 if AdminFeatures.phase2 {
-                    AdminButton(title: "Ver retiradas prontas", green: true) { goToOrders() }
+                    AdminButton(title: "Ver retiradas prontas") { goToOrders() }
                         .padding(.top, 6)
                 }
             }
@@ -36,12 +36,11 @@ struct AdminTodayView: View {
 
     private func kpi(_ value: String, _ label: String) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(value).font(.brand(20)).foregroundStyle(Brand.ink).minimumScaleFactor(0.6).lineLimit(1)
-            Text(label).font(AdminStyle.mono).foregroundStyle(.secondary)
+            Text(value).font(.brand(22)).foregroundStyle(Brand.orange).minimumScaleFactor(0.6).lineLimit(1)
+            Text(label).font(AdminStyle.mono()).foregroundStyle(Brand.secondaryText)
         }
-        .frame(maxWidth: .infinity, alignment: .leading).padding(12)
-        .background(AdminStyle.card, in: RoundedRectangle(cornerRadius: 16))
-        .overlay(RoundedRectangle(cornerRadius: 16).stroke(AdminStyle.line))
+        .frame(maxWidth: .infinity, alignment: .leading).padding(14)
+        .card()
     }
 
     private func load() async {

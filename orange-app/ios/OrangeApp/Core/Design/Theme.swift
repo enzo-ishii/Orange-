@@ -37,6 +37,10 @@ extension Font {
     static func display(_ size: CGFloat) -> Font { .custom("Fraunces-Black", size: size, relativeTo: .largeTitle) }
     /// Números e selos (Archivo Black).
     static func brand(_ size: CGFloat) -> Font { .custom("ArchivoBlack-Regular", size: size, relativeTo: .title) }
+    /// Detalhes técnicos, números de pedido e etiquetas (DM Mono).
+    static func mono(_ size: CGFloat, medium: Bool = false) -> Font {
+        .custom(medium ? "DMMono-Medium" : "DMMono-Regular", size: size, relativeTo: .body)
+    }
 }
 
 enum Money {

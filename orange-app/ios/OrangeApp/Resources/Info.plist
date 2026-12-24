@@ -12,6 +12,8 @@
 	<array>
 		<string>ArchivoBlack-Regular.ttf</string>
 		<string>Fraunces-Black.ttf</string>
+		<string>DMMono-Regular.ttf</string>
+		<string>DMMono-Medium.ttf</string>
 	</array>
 	<key>UIUserInterfaceStyle</key>
 	<string>Dark</string>
