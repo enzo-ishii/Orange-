@@ -30,10 +30,8 @@ struct AdminSoon: View {
 enum AdminStyle {
     static let card = Brand.card
     static let line = Brand.cardStroke
-    /// DM Mono (padrão Orange). Trocar por Font.mono quando ele existir no Theme.
-    static func mono(_ size: CGFloat = 12, medium: Bool = false) -> Font {
-        .custom(medium ? "DMMono-Medium" : "DMMono-Regular", size: size, relativeTo: .caption)
-    }
+    /// DM Mono (padrão Orange), via Font.mono do Theme.
+    static func mono(_ size: CGFloat = 12, medium: Bool = false) -> Font { .mono(size, medium: medium) }
     static let pending = Brand.orange2
     static let done = Brand.positive
 }

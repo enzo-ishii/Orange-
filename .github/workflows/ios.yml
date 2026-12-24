@@ -64,7 +64,9 @@ jobs:
         run: |
           brew install ffmpeg >/dev/null
           cd out
-          [ -f orange-app-tour.mp4 ] && ffmpeg -y -loglevel error -i orange-app-tour.mp4 -vf "scale=590:-2,fps=30" -c:v libx264 -crf 26 -preset veryfast -movflags +faststart orange-app-tour-leve.mp4 && rm orange-app-tour.mp4
+          START=$(ffmpeg -i orange-app-tour.mp4 -vf freezedetect=n=0.003:d=3 -map 0:v -f null - 2>&1 | grep -m1 freeze_end | sed -E 's/.*freeze_end: ([0-9.]+).*/\1/')
+          SS=$(python3 -c "print(max(0, float('${START:-0}') - 0.5))")
+          [ -f orange-app-tour.mp4 ] && ffmpeg -y -loglevel error -ss "$SS" -i orange-app-tour.mp4 -vf "scale=590:-2,fps=30" -c:v libx264 -crf 26 -preset veryfast -movflags +faststart orange-app-tour-leve.mp4 && rm orange-app-tour.mp4
           cp ../build.log ../spm.log . || true
           git init -q -b ios-ci-output && git add -A
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Saída do CI ${GITHUB_SHA::7}"
