@@ -37,7 +37,6 @@ struct MachinesMapView: View {
             }
         }
         .mapStyle(.standard(elevation: .flat, pointsOfInterest: .excludingAll))
-        // Botão nativo de localização (canto de cima, como no antigo). Só pede a permissão se a pessoa tocar.
         .preferredColorScheme(.dark)
         .safeAreaInset(edge: .top) { chips }
         .safeAreaInset(edge: .bottom) { list }
