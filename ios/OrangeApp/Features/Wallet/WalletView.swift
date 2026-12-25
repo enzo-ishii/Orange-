@@ -12,7 +12,7 @@ struct WalletView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                ScreenTitle(text: "Carteira").padding(.top, 8)
+                ScreenTitle(text: "Carteira").padding(.top, 24)
                 OrangeCard(balanceCents: data.wallet?.balanceCents ?? 0, cardSuffix: String(session.user?.phone.suffix(4) ?? "0000"))
                     .redacted(reason: data.wallet == nil ? .placeholder : [])
 
@@ -24,11 +24,11 @@ struct WalletView: View {
                 Button { Task { await addToWallet() } } label: {
                     HStack(spacing: 10) {
                         Image(systemName: "wallet.pass.fill")
-                        Text("Adicionar à Carteira da Apple").font(.system(size: 18, weight: .medium))
+                        Text("Adicionar à Carteira da Apple").font(.system(size: 17, weight: .semibold))
                     }
-                    .foregroundStyle(.white)
-                    .frame(maxWidth: .infinity, minHeight: 52)
-                    .background(Color.white.opacity(0.1), in: RoundedRectangle(cornerRadius: 14))
+                    .foregroundStyle(Brand.cream)
+                    .frame(maxWidth: .infinity, minHeight: 56)
+                    .background(Brand.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
                 }
                 .buttonStyle(.plain)
                 if let passError { Text(passError).font(.footnote).foregroundStyle(Brand.secondaryText) }
@@ -57,12 +57,12 @@ struct WalletView: View {
                     if i > 0 { RowDivider() }
                     HStack {
                         VStack(alignment: .leading, spacing: 3) {
-                            Text(e.description).font(.system(size: 16, weight: .medium))
+                            Text(e.description).font(.system(size: 16, weight: .medium)).foregroundStyle(Brand.cream)
                             Text("\(e.kindLabel) · \(DateText.short(e.createdAt))").font(.footnote).foregroundStyle(Brand.secondaryText)
                         }
                         Spacer()
                         Text(Money.signed(e.amountCents)).font(.system(size: 16, weight: .semibold))
-                            .foregroundStyle(e.amountCents >= 0 ? Brand.positive : .white)
+                            .foregroundStyle(e.amountCents >= 0 ? Brand.positive : Brand.cream)
                     }
                     .padding(.horizontal, 16).padding(.vertical, 12)
                     .accessibilityElement(children: .combine)
@@ -70,8 +70,10 @@ struct WalletView: View {
             }
             .card()
             if entries.count > 5 {
+                // Link laranja centralizado, como o "Ver pedidos" do antigo.
                 Button(showAll ? "Ver menos" : "Ver tudo") { withAnimation { showAll.toggle() } }
-                    .font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity)
+                    .font(.system(size: 17, weight: .semibold)).foregroundStyle(Brand.orange)
+                    .frame(maxWidth: .infinity).padding(.vertical, 8)
             }
         }
     }
@@ -121,7 +123,7 @@ struct OrangeCard: View {
         .background(
             LinearGradient(colors: [Brand.orange2, Brand.orange], startPoint: .topLeading, endPoint: .bottomTrailing),
             in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-        .shadow(color: Brand.orange.opacity(0.35), radius: 24, y: 10)
+        .shadow(color: Brand.orange.opacity(0.45), radius: 24)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Cartão Orange, saldo \(Money.format(balanceCents))")
     }

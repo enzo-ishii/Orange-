@@ -30,13 +30,14 @@ struct MachinesMapView: View {
         Map(position: $position, selection: $selected) {
             UserAnnotation()
             ForEach(machines) { m in
-                Annotation(m.name, coordinate: CLLocationCoordinate2D(latitude: m.lat, longitude: m.lng)) {
+                Annotation(m.name, coordinate: CLLocationCoordinate2D(latitude: m.lat, longitude: m.lng), anchor: .bottom) {
                     MachinePin(status: m.status)
                 }
                 .tag(m)
             }
         }
         .mapStyle(.standard(elevation: .flat, pointsOfInterest: .excludingAll))
+        // Botão nativo de localização (canto de cima, como no antigo). Só pede a permissão se a pessoa tocar.
         .preferredColorScheme(.dark)
         .safeAreaInset(edge: .top) { chips }
         .safeAreaInset(edge: .bottom) { list }
@@ -51,7 +52,7 @@ struct MachinesMapView: View {
                         .font(.system(size: 15, weight: .semibold))
                         .padding(.horizontal, 14).padding(.vertical, 9)
                         .foregroundStyle(filter == f ? Color.black : .white)
-                        .background(filter == f ? AnyShapeStyle(Color.white) : AnyShapeStyle(.ultraThinMaterial), in: Capsule())
+                        .background(filter == f ? AnyShapeStyle(Brand.cream) : AnyShapeStyle(.ultraThinMaterial), in: Capsule())
                 }
             }
             .padding(.horizontal, 16)
@@ -63,17 +64,19 @@ struct MachinesMapView: View {
     private var list: some View {
         VStack(alignment: .leading, spacing: 0) {
             Capsule().fill(Color.white.opacity(0.3)).frame(width: 36, height: 5).frame(maxWidth: .infinity).padding(.top, 8)
-            HStack(alignment: .firstTextBaseline) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("\(data.machines.filter { $0.status == .online }.count) máquinas abertas agora").font(.headline)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("\(data.machines.filter { $0.status == .online }.count) máquinas abertas agora").font(.headline)
+                    .foregroundStyle(Brand.cream)
+                // Como no antigo: "Usar localização" à direita da linha do subtítulo.
+                HStack(alignment: .firstTextBaseline) {
                     Text("Ver máquinas perto de você").font(.subheadline).foregroundStyle(Brand.secondaryText)
+                    Spacer()
+                    Button("Usar localização") {
+                        LocationPermission.shared.request()
+                        withAnimation { position = .userLocation(fallback: position) }
+                    }
+                    .font(.subheadline.weight(.semibold))
                 }
-                Spacer()
-                Button("Usar localização") {
-                    LocationPermission.shared.request()
-                    withAnimation { position = .userLocation(fallback: position) }
-                }
-                .font(.subheadline.weight(.semibold))
             }
             .padding(.horizontal, 20).padding(.vertical, 12)
 
@@ -103,16 +106,41 @@ extension Machine: Hashable {
     func hash(into h: inout Hasher) { h.combine(id) }
 }
 
+/// Marcador em gota: círculo de 40 com bico de 10 embaixo e borda escura. Manutenção em amarelo.
 struct MachinePin: View {
     let status: Machine.Status
+    private var fill: Color {
+        switch status {
+        case .online: Brand.orange
+        case .maintenance: Color(hex: 0xF5C542)
+        default: Color(white: 0.3)
+        }
+    }
     var body: some View {
-        Image(systemName: status == .maintenance ? "wrench.fill" : status == .offline ? "moon.fill" : "drop.fill")
-            .font(.system(size: 15, weight: .bold))
-            .foregroundStyle(status == .online ? Color.black : .white)
-            .frame(width: 36, height: 36)
-            .background(Circle().fill(status == .online ? Brand.orange : Color(white: 0.3)))
-            .overlay(Circle().stroke(.white.opacity(0.9), lineWidth: 2))
-            .shadow(radius: 4)
+        VStack(spacing: -2) {
+            Image(systemName: status == .maintenance ? "wrench.fill" : status == .offline ? "moon.fill" : "drop.fill")
+                .font(.system(size: 16, weight: .bold))
+                .foregroundStyle(status == .offline ? Color.white : Color.black)
+                .frame(width: 40, height: 40)
+                .background(Circle().fill(fill))
+                .overlay(Circle().stroke(Color.black.opacity(0.6), lineWidth: 2))
+            PinTip()
+                .fill(fill)
+                .frame(width: 14, height: 10)
+        }
+        .shadow(color: .black.opacity(0.4), radius: 3, y: 2)
+    }
+}
+
+/// Bico triangular do marcador (aponta para baixo).
+struct PinTip: Shape {
+    func path(in rect: CGRect) -> Path {
+        var p = Path()
+        p.move(to: CGPoint(x: rect.minX, y: rect.minY))
+        p.addLine(to: CGPoint(x: rect.maxX, y: rect.minY))
+        p.addLine(to: CGPoint(x: rect.midX, y: rect.maxY))
+        p.closeSubpath()
+        return p
     }
 }
 
@@ -121,10 +149,12 @@ struct MachineRow: View {
     var body: some View {
         HStack(spacing: 14) {
             Image(systemName: machine.status == .maintenance ? "wrench.fill" : "drop.fill")
-                .foregroundStyle(machine.status == .online ? Brand.orange : Brand.secondaryText)
-                .frame(width: 24)
+                .foregroundStyle(machine.status == .online ? Brand.orange
+                                 : machine.status == .maintenance ? Color(hex: 0xF5C542) : Brand.secondaryText)
+                .frame(width: 40, height: 40)
+                .background(Circle().fill(Color.black))
             VStack(alignment: .leading, spacing: 2) {
-                Text(machine.name).font(.system(size: 16, weight: .medium))
+                Text(machine.name).font(.system(size: 16, weight: .medium)).foregroundStyle(Brand.cream)
                 Text([machine.statusLabel, machine.hours].compactMap { $0 }.joined(separator: " · "))
                     .font(.footnote).foregroundStyle(machine.status == .online ? Brand.positive : Brand.secondaryText)
             }

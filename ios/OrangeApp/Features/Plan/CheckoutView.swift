@@ -109,7 +109,7 @@ struct CheckoutView: View {
     }
 
     private func label(_ text: String) -> some View {
-        Text(text).font(.subheadline.weight(.semibold)).foregroundStyle(Brand.secondaryText).padding(.top, 6)
+        Text(text).font(.system(size: 15, weight: .semibold)).foregroundStyle(Color(white: 0.56)).padding(.top, 6)
     }
 
     private func pay() async {

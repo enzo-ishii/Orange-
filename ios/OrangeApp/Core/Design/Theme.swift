@@ -7,18 +7,29 @@ enum Brand {
     static let cream = Color(hex: 0xFFF4E6)
     static let ink = Color(hex: 0x111111)
     static let green = Color(hex: 0x183A2A)
-    static let positive = Color(hex: 0x3DDC84)
+    /// Verde-menta do app antigo ("+ R$ 3,25 esta semana").
+    static let positive = Color(hex: 0x80EAAD)
     static let danger = Color(hex: 0xFF5A4E)
 
-    static let background = Color(hex: 0x0B0908)
-    static let card = Color.white.opacity(0.07)
-    static let cardStroke = Color.white.opacity(0.08)
-    static let secondaryText = Color.white.opacity(0.6)
+    /// Fundo preto puro, como no app antigo.
+    static let background = Color.black
+    /// Cartões cinza neutro opaco (#141414), quase sem contorno.
+    static let card = Color(hex: 0x141414)
+    static let cardStroke = Color.white.opacity(0.04)
+    /// Texto principal (creme) e secundário (creme a 78%).
+    static let text = cream
+    static let secondaryText = cream.opacity(0.78)
 
-    /// Brilho alaranjado do topo das telas (como no app antigo).
+    /// Brilho do Início: degradê vertical marrom-escuro que termina em preto (igual da esquerda à direita).
     static var glow: some View {
-        RadialGradient(colors: [orange.opacity(0.28), .clear], center: .topLeading, startRadius: 10, endRadius: 520)
-            .ignoresSafeArea()
+        LinearGradient(stops: [
+            .init(color: Color(hex: 0x1A0E04), location: 0),
+            .init(color: Color(hex: 0x150A03), location: 0.23),
+            .init(color: Color(hex: 0x0F0802), location: 0.47),
+            .init(color: Color(hex: 0x030100), location: 0.70),
+            .init(color: .black, location: 0.82)
+        ], startPoint: .top, endPoint: .bottom)
+        .ignoresSafeArea()
     }
 }
 
@@ -62,11 +73,18 @@ enum Money {
 }
 
 enum DateText {
+    private static let ptBR = Locale(identifier: "pt_BR")
+
+    /// "23 de nov" (abreviado e sem o ponto que o pt_BR coloca).
     static func short(_ date: Date) -> String {
-        date.formatted(.dateTime.day().month(.wide).locale(Locale(identifier: "pt_BR")))
+        clean(date.formatted(.dateTime.day().month(.abbreviated).locale(ptBR)))
     }
+    /// "sáb, 12 de dez"
     static func weekday(_ date: Date) -> String {
-        date.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).locale(Locale(identifier: "pt_BR")))
+        clean(date.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).locale(ptBR)))
+    }
+    private static func clean(_ text: String) -> String {
+        text.replacingOccurrences(of: ".", with: "")
     }
 }
 
