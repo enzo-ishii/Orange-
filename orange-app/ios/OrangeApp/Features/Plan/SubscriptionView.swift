@@ -83,7 +83,8 @@ struct SubscriptionView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16).card()
-        .overlay(RoundedRectangle(cornerRadius: 18).stroke(Brand.orange.opacity(0.5)))
+        // Contorno laranja fino e escuro, como no antigo.
+        .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(Color(hex: 0x5A2A08), lineWidth: 1))
     }
 
     private func run(_ action: Endpoint.SubscriptionAction) {

@@ -22,9 +22,9 @@ extension ButtonStyle where Self == PrimaryButtonStyle {
     static var outline: PrimaryButtonStyle { PrimaryButtonStyle(filled: false) }
 }
 
-/// Fundo padrão dos cartões (cinza translúcido com borda fina).
+/// Fundo padrão dos cartões (#141414 opaco, contorno quase invisível), como no app antigo.
 struct CardBackground: ViewModifier {
-    var radius: CGFloat = 18
+    var radius: CGFloat = 22
     func body(content: Content) -> some View {
         content
             .background(Brand.card, in: RoundedRectangle(cornerRadius: radius, style: .continuous))
@@ -33,12 +33,17 @@ struct CardBackground: ViewModifier {
 }
 
 extension View {
-    func card(radius: CGFloat = 18) -> some View { modifier(CardBackground(radius: radius)) }
+    func card(radius: CGFloat = 22) -> some View { modifier(CardBackground(radius: radius)) }
 
-    /// Fundo escuro com brilho laranja usado em todas as telas.
-    func orangeScreen() -> some View {
-        background { ZStack { Brand.background.ignoresSafeArea(); Brand.glow } }
-            .preferredColorScheme(.dark)
+    /// Fundo preto das telas. `glow: true` (só no Início) põe o degradê marrom do topo.
+    func orangeScreen(glow: Bool = false) -> some View {
+        background {
+            ZStack {
+                Brand.background.ignoresSafeArea()
+                if glow { Brand.glow }
+            }
+        }
+        .preferredColorScheme(.dark)
     }
 }
 
@@ -46,7 +51,7 @@ extension View {
 struct ScreenTitle: View {
     let text: String
     var body: some View {
-        Text(text).font(.display(34)).foregroundStyle(.white)
+        Text(text).font(.display(34)).foregroundStyle(Brand.cream)
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityAddTraits(.isHeader)
     }
@@ -55,7 +60,7 @@ struct ScreenTitle: View {
 struct SectionTitle: View {
     let text: String
     var body: some View {
-        Text(text).font(.system(size: 20, weight: .semibold))
+        Text(text).font(.system(size: 20, weight: .semibold)).foregroundStyle(Brand.cream)
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityAddTraits(.isHeader)
     }
@@ -85,7 +90,7 @@ struct ActionRow: View {
     var body: some View {
         HStack(spacing: 14) {
             Image(systemName: icon).foregroundStyle(tint).frame(width: 24)
-            Text(title).foregroundStyle(.white)
+            Text(title).foregroundStyle(Brand.cream)
             Spacer()
             if showsChevron { Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Brand.secondaryText) }
         }
@@ -107,11 +112,12 @@ struct CircleAction: View {
     var body: some View {
         VStack(spacing: 8) {
             Image(systemName: icon)
-                .font(.system(size: 22, weight: .semibold))
+                .font(.system(size: 19, weight: .semibold))
                 .foregroundStyle(Brand.orange)
-                .frame(width: 58, height: 58)
-                .background(Circle().fill(Color.white.opacity(0.08)))
-            Text(title).font(.system(size: 13, weight: .medium)).foregroundStyle(.white.opacity(0.85))
+                .frame(width: 55, height: 55)
+                .background(Circle().fill(Color.white.opacity(0.12)))
+            Text(title).font(.system(size: 12, weight: .semibold)).foregroundStyle(Brand.cream)
+                .lineLimit(1)
         }
         .frame(maxWidth: .infinity)
     }
@@ -134,7 +140,7 @@ struct AvatarView: View {
     var size: CGFloat = 40
     var body: some View {
         ZStack {
-            Circle().fill(Color(white: 0.13))
+            Circle().fill(Color(hex: 0x2A160A))
             if let avatar, let url = URL(string: avatar), url.scheme?.hasPrefix("http") == true {
                 AsyncImage(url: url) { $0.resizable().scaledToFill() } placeholder: { ProgressView() }
                     .clipShape(Circle())
@@ -143,11 +149,11 @@ struct AvatarView: View {
                 OrangeLogo(color: Brand.orange2, size: size * 0.6)
             } else {
                 // Gomo, o mascote (padrão)
-                Image.bundled("gomo-avatar").resizable().scaledToFit().padding(size * 0.12)
+                Image.bundled("gomo-avatar").resizable().scaledToFit().padding(size * 0.2)
             }
         }
         .frame(width: size, height: size)
-        .shadow(color: Brand.orange.opacity(0.3), radius: 8)
+        .overlay(Circle().stroke(Brand.orange.opacity(0.18), lineWidth: 1))
     }
 }
 
