@@ -59,6 +59,19 @@ jobs:
             sleep 5
             xcrun simctl io "$DEST" screenshot out/$tela.png
           done
+          # Início também num iPhone de 393x852 (iPhone 16/15 sem Pro), onde a barra fica mais perto dos atalhos.
+          SMALL=$(xcrun simctl list devices available | grep -E 'iPhone 1[5-6] \(' | head -1 | grep -oE '[0-9A-F-]{36}')
+          if [ -n "$SMALL" ] && [ "$SMALL" != "$DEST" ]; then
+            xcrun simctl boot "$SMALL" || true
+            xcrun simctl bootstatus "$SMALL" -b
+            xcrun simctl install "$SMALL" "$APP"
+            for tela in inicio mapa; do
+              xcrun simctl terminate "$SMALL" com.bebaorange.app || true
+              xcrun simctl launch "$SMALL" com.bebaorange.app -demo -screen $tela
+              sleep 8
+              xcrun simctl io "$SMALL" screenshot out/$tela-393.png
+            done
+          fi
       - name: Publicar vídeo e capturas na branch ios-ci-output
         if: always()
         run: |
