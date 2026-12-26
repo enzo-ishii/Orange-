@@ -123,7 +123,7 @@ struct OrangeCard: View {
         .background(
             LinearGradient(colors: [Brand.orange2, Brand.orange], startPoint: .topLeading, endPoint: .bottomTrailing),
             in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-        .shadow(color: Brand.orange.opacity(0.45), radius: 24)
+        .shadow(color: Brand.orange.opacity(0.22), radius: 24)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Cartão Orange, saldo \(Money.format(balanceCents))")
     }

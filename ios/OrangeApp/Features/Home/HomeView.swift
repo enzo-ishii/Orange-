@@ -16,7 +16,7 @@ struct HomeView: View {
         GeometryReader { geo in
             ScrollView {
                 VStack(alignment: .leading, spacing: 31) {
-                    firstScreen(visibleHeight: geo.size.height)
+                    firstScreen(visibleHeight: Self.visibleHeight(geo))
                     content
                 }
                 .padding(.horizontal, 20)
@@ -32,6 +32,16 @@ struct HomeView: View {
         .sheet(isPresented: $showSupport) { NavigationStack { SupportView() } }
         .fullScreenCover(isPresented: $showFounders) { FoundersKitView() }
         .fullScreenCover(isPresented: $showBottles) { BottlesViewer() }
+    }
+
+    /// Altura do topo da rolagem até o topo da barra de abas, medida na tela (não depende de
+    /// como os insets chegam aqui). Os nomes dos atalhos terminam 4 pt acima da barra.
+    static func visibleHeight(_ geo: GeometryProxy) -> CGFloat {
+        let frame = geo.frame(in: .global)
+        let screenHeight = frame.maxY + geo.safeAreaInsets.bottom
+        let barBottom: CGFloat = screenHeight >= 812 ? 22 : 10
+        let barTop = screenHeight - barBottom - FloatingTabBar.height
+        return barTop - frame.minY - 4
     }
 
     /// O que aparece com a tela parada: os atalhos ficam presos logo acima da barra de abas
@@ -76,10 +86,10 @@ struct HomeView: View {
 
     private var balance: some View {
         VStack(alignment: .leading, spacing: 4) {
-            HStack(spacing: 8) {
+            HStack(spacing: 14) {
                 Text("Saldo Orange").font(.system(size: 13, weight: .medium))
                 Button { hideBalance.toggle() } label: {
-                    Image(systemName: hideBalance ? "eye.slash" : "eye").font(.system(size: 14))
+                    Image(systemName: hideBalance ? "eye.slash" : "eye").font(.system(size: 18))
                 }
                 .foregroundStyle(Brand.cream.opacity(0.8))
                 .accessibilityLabel(hideBalance ? "Mostrar saldo" : "Esconder saldo")
@@ -94,7 +104,7 @@ struct HomeView: View {
                 }
                 .foregroundStyle(Brand.cream)
             }
-            .padding(.top, 6)
+            .padding(.top, 10)
             .accessibilityLabel(hideBalance ? "Saldo escondido" : "Saldo \(Money.format(data.wallet?.balanceCents ?? 0))")
             if let gain = data.wallet?.weekGainCents, gain > 0, !hideBalance {
                 Text("+ \(Money.format(gain)) esta semana").font(.footnote.weight(.medium)).foregroundStyle(Brand.positive)
@@ -110,7 +120,7 @@ struct HomeView: View {
 
     private var hero: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(Copy.heroTitle).font(.display(37)).foregroundStyle(Brand.cream)
+            Text(Copy.heroTitle).font(.display(38)).foregroundStyle(Brand.cream)
                 .fixedSize(horizontal: false, vertical: true)
             Label(Copy.tagline, systemImage: "bolt.fill").font(.system(size: 15, weight: .medium)).foregroundStyle(Brand.orange)
             BottleHero()
@@ -268,7 +278,7 @@ struct BottleHero: View {
     var body: some View {
         ZStack {
             // Brilho contido entre as garrafas: nada laranja passa para baixo delas (como no antigo).
-            Ellipse().fill(Brand.orange.opacity(0.26)).frame(width: 220, height: 240).blur(radius: 50)
+            Ellipse().fill(Brand.orange.opacity(0.32)).frame(width: 220, height: 220).blur(radius: 50).offset(y: 35)
             Image.bundled("bottles").resizable().scaledToFit()
                 .offset(y: float ? -3 : 3)
                 .accessibilityLabel("Garrafas de suco Orange")

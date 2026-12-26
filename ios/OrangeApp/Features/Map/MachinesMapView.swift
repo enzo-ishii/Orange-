@@ -89,7 +89,7 @@ struct MachinesMapView: View {
             }
             .frame(maxHeight: 210)
         }
-        .background(.ultraThickMaterial, in: UnevenRoundedRectangle(topLeadingRadius: 22, topTrailingRadius: 22))
+        .background(Color(hex: 0x2A3132, opacity: 0.97), in: UnevenRoundedRectangle(topLeadingRadius: 22, topTrailingRadius: 22))
     }
 
     private func focus(_ m: Machine) {
@@ -150,8 +150,8 @@ struct MachineRow: View {
             Image(systemName: machine.status == .maintenance ? "wrench.fill" : "drop.fill")
                 .foregroundStyle(machine.status == .online ? Brand.orange
                                  : machine.status == .maintenance ? Color(hex: 0xF5C542) : Brand.secondaryText)
-                .frame(width: 40, height: 40)
-                .background(Circle().fill(Color.black))
+                .frame(width: 32, height: 32)
+                .background(Circle().fill(Color(hex: 0x1F1F1F)))
             VStack(alignment: .leading, spacing: 2) {
                 Text(machine.name).font(.system(size: 16, weight: .medium)).foregroundStyle(Brand.cream)
                 Text([machine.statusLabel, machine.hours].compactMap { $0 }.joined(separator: " · "))
